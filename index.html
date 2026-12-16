@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大毅人人幸福社區｜116年1月份例會工作台</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #1e3a8a;
+      --brand-2: #2563eb;
+      --soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #172554, var(--brand-2));
+      color: #fff;
+      padding: 20px 24px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 20px; }
+    header p { margin: 0; font-size: 13.5px; opacity: 0.94; }
+    .wrap {
+      max-width: 1120px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      border-left: 4px solid var(--brand-2);
+      padding-left: 10px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-k { font-size: 12px; color: var(--muted); }
+    .stat-v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--brand-2);
+      border-color: var(--brand-2);
+      color: #fff;
+    }
+    .item {
+      border: 1px solid var(--line);
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill.pending { background: var(--warn-bg); color: var(--warn-ink); }
+    .pill.done { background: var(--ok-bg); color: var(--ok-ink); }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 7px 0 3px;
+      color: #334155;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .export-box {
+      min-height: 220px;
+      background: #f8fafc;
+      font-family: "Microsoft JhengHei", monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 700; }
+    .hint { font-size: 12.5px; color: var(--muted); }
+    .rule-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fcfcfd;
+      margin-bottom: 10px;
+    }
+    .rule-title { font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+    @media print {
+      .tabs, .toolbar, .no-print { display: none !important; }
+      .panel { display: block !important; }
+      body { background: #fff; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>大毅人人幸福社區第二屆管理委員會｜116年1月份例會工作台</h1>
+    <p>會議時間：116年01月04日（星期一）19:30 ｜ 地點：三樓多功能室 ｜ 地址：臺中市北屯區景和街6號、8號</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('agenda', this)">1. 一月份議程與決議</button>
+      <button class="tab-btn" onclick="switchTab('followup', this)">2. 前期與延續追蹤</button>
+      <button class="tab-btn" onclick="switchTab('overview', this)">3. 社區概況與財務基準</button>
+      <button class="tab-btn" onclick="switchTab('rules', this)">4. 規約與辦法速查</button>
+    </div>
+
+    <!-- 分頁 1：一月份議程與決議 -->
+    <section id="tab-agenda" class="panel active">
+      <div class="card">
+        <div class="grid-4">
+          <div class="stat">
+            <div class="stat-k">會議主席 / 記錄</div>
+            <div class="stat-v">主委 李偉師 / 經理 鄭茹云</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">第二屆委員編制</div>
+            <div class="stat-v">7 席（副主委、監察、財務、公關、環保、設備）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">社區戶數基準</div>
+            <div class="stat-v">274 戶（住家 266＋店面 8）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">近期重要節點</div>
+            <div class="stat-v">116/01/04 例會、116/03/21 區大</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <button class="primary" onclick="addAgenda()">＋ 新增議案／動議</button>
+          <button onclick="renderExport()">重新產生紀錄草稿</button>
+          <button onclick="copyExport()">複製紀錄草稿</button>
+          <button onclick="window.print()">列印／存成 PDF</button>
+          <button onclick="resetAgenda()">還原 1 月預設議程</button>
+        </div>
+        <div class="hint">所有修改會自動保存在本瀏覽器（獨立儲存鍵，不影響其他網頁）；按「複製紀錄草稿」可直接貼回 Word。</div>
+      </div>
+
+      <div class="card">
+        <h2>一月份例會議程與決議填寫</h2>
+        <div id="agendaContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>會議紀錄草稿匯出預覽</h2>
+        <textarea id="exportBox" class="export-box" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- 分頁 2：前期與延續追蹤 -->
+    <section id="tab-followup" class="panel">
+      <div class="card">
+        <h2>前期會議與管制項目追蹤</h2>
+        <div class="toolbar">
+          <select id="filterStatus" onchange="renderFollowup()" style="width:auto;">
+            <option value="all">全部狀態</option>
+            <option value="處理中">處理中</option>
+            <option value="已完成">已完成</option>
+          </select>
+          <button class="primary" onclick="addFollowup()">＋ 新增追蹤項目</button>
+          <button onclick="resetFollowup()">還原預設追蹤清單</button>
+        </div>
+        <div id="followupContainer"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：社區概況與財務基準 -->
+    <section id="tab-overview" class="panel">
+      <div class="card">
+        <h2>社區基本與營運基準</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">項目</th>
+              <th>基準說明（彙整自社區行政與會議紀錄資料）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>戶數與棟別</strong></td>
+              <td>總戶數 274 戶（住家 266 戶、店面 8 戶；A 棟 126 戶、B 棟 140 戶）</td>
+            </tr>
+            <tr>
+              <td><strong>管理費收費標準</strong></td>
+              <td>住家 90 元／坪／月、店面 45 元／坪／月（住家 1/2）；平面車位清潔費 300 元／月、機車位 0 元；每季收一期，由今網 APP 代收</td>
+            </tr>
+            <tr>
+              <td><strong>支出核准與零用金</strong></td>
+              <td>主委 1 萬元（含）以下；管委會 20 萬元（含）以下（逾 20 萬元須依規經區大決議）；管理中心單筆 3,000 元（含）以下；社區零用金 2 萬元（三章：主委、監委、財務委員）</td>
+            </tr>
+            <tr>
+              <td><strong>充電樁計價重點</strong></td>
+              <td>4 顆電表依樓層分區配置，改採簡易型時間電價（二段式）；每度加收 2 元管理費涵蓋第三方帳務服務費、第三方服務管理費及管理中心行政處理費，暫不調整並觀察收支平衡</td>
+            </tr>
+            <tr>
+              <td><strong>法定申報與常態合約</strong></td>
+              <td>建築物公共安全檢查每 2 年 1 次（116 年度由大台中建築物公共安全檢查有限公司辦理，申報期間 1/1～3/31）；消防檢修申報每年 1 次；昇降設備年度安全檢查；物業管理由伯克錸承作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 分頁 4：規約與辦法速查 -->
+    <section id="tab-rules" class="panel">
+      <div class="card">
+        <h2>社區規約與管理辦法重點速查</h2>
+        <input type="text" id="ruleSearch" placeholder="輸入關鍵字搜尋，例如：管理費、20萬、裝潢、垃圾、寵物、車位、包裹..." oninput="renderRules()" />
+        <div id="rulesContainer" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const AGENDA_KEY = "dayi_yiyu_116_01_agenda_v2";
+    const FOLLOW_KEY = "dayi_yiyu_116_01_followup_v2";
+
+    const DEFAULT_AGENDA = [
+      {
+        id: 1,
+        type: "延續討論",
+        title: "園藝保養續約及比價（每年10次／12次報價）",
+        desc: "原廠商綠禾園續約報價每月 22,000 元（未稅），範圍大需兩天施作且含颱風前後固定／清理與即時協助；12月例會請管理中心另洽廠商提供每年 10 次及 12 次報價供參。",
+        resolution: "",
+        status: "處理中"
+      },
+      {
+        id: 2,
+        type: "進度報告",
+        title: "116年度建築物公共安全檢查簽證及申報執行進度",
+        desc: "12月例會通過由大台中建築物公共安全檢查有限公司辦理，116年度申報期間為 1月1日至3月31日，追蹤簽約、文件核對與現場檢查時程。",
+        resolution: "",
+        status: "處理中"
+      },
+      {
+        id: 3,
+        type: "進度報告",
+        title: "充電樁改採簡易型時間電價（二段式）及2元管理費觀察",
+        desc: "12月例會決議改採簡易型時間電價（二段式），每度 2 元管理費（含第三方帳務服務費、第三方服務管理費及管理中心行政處理費）暫不調整，追蹤申請與收支平衡。",
+        resolution: "",
+        status: "處理中"
+      },
+      {
+        id: 4,
+        type: "延續討論",
+        title: "大廳自動販賣機增設常溫櫃場地與條件確認",
+        desc: "常溫櫃僅一台易售罄，12月例會決議請管理中心先確認大廳擺放空間及相關配合條件後再提報。",
+        resolution: "",
+        status: "處理中"
+      },
+      {
+        id: 5,
+        type: "會務籌備",
+        title: "第三屆區分所有權人會議籌備進度（116/03/21）",
+        desc: "12月例會通過通知書採線上登記並備有紙本供住戶使用，追蹤議程、表單設計與相關時程。",
+        resolution: "",
+        status: "處理中"
+      }
+    ];
+
+    const DEFAULT_FOLLOWUP = [
+      {
+        id: 101,
+        name: "具合格證照服勤人員配置",
+        lastNote: "12/07 決議聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續費用納入物業管理合約辦理。",
+        janNote: "",
+        status: "處理中"
+      },
+      {
+        id: 102,
+        name: "公設空調清洗保養",
+        lastNote: "12/07 各公設空調已於 12/04 全數清洗完成。",
+        janNote: "",
+        status: "已完成"
+      },
+      {
+        id: 103,
+        name: "機車道出入口截水溝防滑改善",
+        lastNote: "12/07 原定 11/24 施作，因現場螺絲切割異常，廠商帶回重新加工，另行安排作業。",
+        janNote: "",
+        status: "處理中"
+      },
+      {
+        id: 104,
+        name: "A、B棟梯廳裝潢保護拆除",
+        lastNote: "保留至 115年12月31日，請建設公司於 116年01月01日後安排拆除並公告通知住戶。",
+        janNote: "",
+        status: "處理中"
+      },
+      {
+        id: 105,
+        name: "法律顧問座談會（12/29 19:30）",
+        lastNote: "12/07 已安排 12/29 晚上 19:30 辦理。",
+        janNote: "",
+        status: "處理中"
+      },
+      {
+        id: 106,
+        name: "監視器增設估價（機車區／頂樓／一樓／地下室）",
+        lastNote: "12/07 廠商已於 11/16 會勘頂樓與一樓，報價詳附件。",
+        janNote: "",
+        status: "處理中"
+      },
+      {
+        id: 107,
+        name: "景和街道路標線會勘後續",
+        lastNote: "11/29 會勘後大門前前後留 10 米雙黃線、中間改黃虛線；本年度經費已額滿，待明年重新招標，預計農曆年後。",
+        janNote: "",
+        status: "處理中"
+      }
+    ];
+
+    const RULES_DATA = [
+      {
+        title: "財務管理辦法｜收費、核准權限與財務公開",
+        body: "住家每坪 90 元／月、店面每坪 45 元／月、汽車位清潔費 300 元／月；主委核准上限 1 萬元（含）、管委會 20 萬元（含）、管理中心單筆 3,000 元（含）；零用金 2 萬元，每月 20 日前公布前月財務報表。"
+      },
+      {
+        title: "住戶規約｜公共基金、充電樁與違約欠繳",
+        body: "充電樁另設專款專用專戶並採先儲值後使用，修繕優先由充電樁基金內所收社區管理費用扣除，不足由相關住戶分攤；管理費／充電樁費用積欠逾二期經催告不繳，得公告並請求遲延利息（年息 10%）。"
+      },
+      {
+        title: "裝修工程管理辦法｜申請、保證金與保護措施",
+        body: "裝修無論大小（含系統櫃）皆須申請並施作保護；裝潢保證金 3 萬元、裝潢管理費 1,500 元／月（未滿兩週 1,000 元、未滿一週以週計 500 元）、搬家保證金 5,000 元；施工前拍照存查，完工須拆除保護並清除殘膠。"
+      },
+      {
+        title: "環境清潔及垃圾分類管理辦法",
+        body: "垃圾依規定分類放至資源回收室，未分類者須自行重新分類；公設清潔時暫停使用，門口節慶裝飾不可落地或影響通行，社區內禁止焚燒金紙與任意堆放私人物品。"
+      },
+      {
+        title: "寵物管理辦法｜登記與飼主責任",
+        body: "飼主須年滿 18 歲，犬貓依法完成寵物登記並至管理中心登記種類、毛色、大小與名字；不得虐待或棄養，並應防止寵物干擾或侵害他人。"
+      },
+      {
+        title: "停車場與信件包裹管理重點",
+        body: "車位依格線停放不得占用他人車位；無障礙機車位無使用需求時得開放社區紅黃牌重機申請承租（每月 300 元、一年一期），遇無障礙需求須配合退租或抽籤；外送物放置以 4 小時為限。"
+      }
+    ];
+
+    let agenda = loadJson(AGENDA_KEY, DEFAULT_AGENDA);
+    let followup = loadJson(FOLLOW_KEY, DEFAULT_FOLLOWUP);
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveAgenda() {
+      localStorage.setItem(AGENDA_KEY, JSON.stringify(agenda));
+      renderExport();
+    }
+
+    function saveFollowup() {
+      localStorage.setItem(FOLLOW_KEY, JSON.stringify(followup));
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderAgenda() {
+      const box = document.getElementById("agendaContainer");
+      box.innerHTML = "";
+      agenda.forEach((item, idx) => {
+        const pillClass = item.status === "已完成" ? "done" : "pending";
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="item-top">
+            <div><strong>第 ${idx + 1} 案</strong> <span class="pill ${pillClass}">${esc(item.status)}</span></div>
+            <select style="width:auto;" onchange="updAgenda(${item.id}, 'status', this.value)">
+              <option value="處理中" ${item.status === "處理中" ? "selected" : ""}>處理中</option>
+              <option value="已完成" ${item.status === "已完成" ? "selected" : ""}>已完成</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>案別</label>
+              <input type="text" value="${esc(item.type)}" oninput="updAgenda(${item.id}, 'type', this.value)" />
+            </div>
+            <div>
+              <label>案由</label>
+              <input type="text" value="${esc(item.title)}" oninput="updAgenda(${item.id}, 'title', this.value)" />
+            </div>
+          </div>
+          <label>說明</label>
+          <textarea oninput="updAgenda(${item.id}, 'desc', this.value)">${esc(item.desc)}</textarea>
+          <label>決議</label>
+          <textarea placeholder="輸入 116 年 1 月份例會決議..." oninput="updAgenda(${item.id}, 'resolution', this.value)">${esc(item.resolution)}</textarea>
+          <div style="text-align:right;margin-top:6px;">
+            <button onclick="delAgenda(${item.id})">刪除此案</button>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+      renderExport();
+    }
+
+    function updAgenda(id, field, val) {
+      const found = agenda.find(x => x.id === id);
+      if (found) {
+        found[field] = val;
+        saveAgenda();
+        if (field === "status") renderAgenda();
+      }
+    }
+
+    function addAgenda() {
+      const nextId = agenda.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+      agenda.push({
+        id: nextId,
+        type: "臨時動議",
+        title: "",
+        desc: "",
+        resolution: "",
+        status: "處理中"
+      });
+      saveAgenda();
+      renderAgenda();
+    }
+
+    function delAgenda(id) {
+      agenda = agenda.filter(x => x.id !== id);
+      saveAgenda();
+      renderAgenda();
+    }
+
+    function resetAgenda() {
+      agenda = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
+      saveAgenda();
+      renderAgenda();
+    }
+
+    function renderExport() {
+      const lines = [
+        "大毅人人幸福社區第二屆管理委員會 116年1月份例會紀錄草稿",
+        "開會時間：116年01月04日（星期一）19:30",
+        "開會地點：三樓多功能室",
+        "主席：主任委員 李偉師 ／ 記錄：社區經理 鄭茹云",
+        "========================================"
+      ];
+      agenda.forEach((item, i) => {
+        lines.push(`${i + 1}. [${item.type}｜${item.status}] ${item.title || "（未填案由）"}`);
+        if (item.desc) lines.push(`   說明：${item.desc}`);
+        lines.push(`   決議：${item.resolution || "（待填寫）"}`);
+        lines.push("");
+      });
+      document.getElementById("exportBox").value = lines.join("\n");
+    }
+
+    function copyExport() {
+      const box = document.getElementById("exportBox");
+      box.select();
+      document.execCommand("copy");
+    }
+
+    function renderFollowup() {
+      const st = document.getElementById("filterStatus").value;
+      const box = document.getElementById("followupContainer");
+      box.innerHTML = "";
+      followup
+        .filter(x => st === "all" || x.status === st)
+        .forEach((f, idx) => {
+          const pillClass = f.status === "已完成" ? "done" : "pending";
+          const div = document.createElement("div");
+          div.className = "item";
+          div.innerHTML = `
+            <div class="item-top">
+              <div><strong>${idx + 1}. ${esc(f.name || "（未命名項目）")}</strong> <span class="pill ${pillClass}">${esc(f.status)}</span></div>
+              <select style="width:auto;" onchange="updFollowup(${f.id}, 'status', this.value)">
+                <option value="處理中" ${f.status === "處理中" ? "selected" : ""}>處理中</option>
+                <option value="已完成" ${f.status === "已完成" ? "selected" : ""}>已完成</option>
+              </select>
+            </div>
+            <label>前期執行紀錄摘要</label>
+            <textarea oninput="updFollowup(${f.id}, 'lastNote', this.value)">${esc(f.lastNote)}</textarea>
+            <label>116年1月份最新執行進度</label>
+            <textarea placeholder="填寫 1 月份最新進度..." oninput="updFollowup(${f.id}, 'janNote', this.value)">${esc(f.janNote)}</textarea>
+            <div style="text-align:right;margin-top:6px;">
+              <button onclick="delFollowup(${f.id})">移除項目</button>
+            </div>
+          `;
+          box.appendChild(div);
+        });
+    }
+
+    function updFollowup(id, field, val) {
+      const found = followup.find(x => x.id === id);
+      if (found) {
+        found[field] = val;
+        saveFollowup();
+        if (field === "status") renderFollowup();
+      }
+    }
+
+    function addFollowup() {
+      const nextId = followup.reduce((m, x) => Math.max(m, x.id), 100) + 1;
+      followup.push({
+        id: nextId,
+        name: "",
+        lastNote: "",
+        janNote: "",
+        status: "處理中"
+      });
+      saveFollowup();
+      renderFollowup();
+    }
+
+    function delFollowup(id) {
+      followup = followup.filter(x => x.id !== id);
+      saveFollowup();
+      renderFollowup();
+    }
+
+    function resetFollowup() {
+      followup = JSON.parse(JSON.stringify(DEFAULT_FOLLOWUP));
+      saveFollowup();
+      renderFollowup();
+    }
+
+    function renderRules() {
+      const q = (document.getElementById("ruleSearch").value || "").trim().toLowerCase();
+      const box = document.getElementById("rulesContainer");
+      const matched = RULES_DATA.filter(r => !q || (r.title + r.body).toLowerCase().includes(q));
+      box.innerHTML = matched.map(r => `
+        <div class="rule-card">
+          <div class="rule-title">${esc(r.title)}</div>
+          <div>${esc(r.body)}</div>
+        </div>
+      `).join("") || `<div class="hint">找不到符合「${esc(q)}」的條文重點。</div>`;
+    }
+
+    renderAgenda();
+    renderFollowup();
+    renderRules();
+  </script>
+</body>
+</html>
