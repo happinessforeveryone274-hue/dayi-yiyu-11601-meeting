@@ -20,6 +20,7 @@
       --plum-soft: #f5eaf6;
       --gold: #b8660b;
       --gold-soft: #fff2d6;
+      --royal: #0047ab;
       --ink: #1f1914;
       --muted: #5c5146;
       --line: #d8cbb8;
@@ -271,7 +272,9 @@
       text-align: right;
       background: #fff;
     }
+    .unit-suffix { font-size: 15px; color: #3b2d22; }
     label { display: block; font-size: 14.5px; font-weight: 700; color: #3d2f23; margin: 10px 0 5px; }
+    label.royal-lbl { color: var(--royal); }
     input[type="text"], input[type="number"], textarea, select {
       width: 100%;
       padding: 9px 12px;
@@ -283,6 +286,7 @@
       background: #ffffff;
       color: var(--ink);
     }
+    textarea.royal-text { color: var(--royal); font-weight: 600; }
     textarea.long-field { min-height: 58px; resize: vertical; }
     textarea { min-height: 88px; resize: vertical; }
     .table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; }
@@ -316,25 +320,25 @@
     .att-name { font-weight: 700; font-size: 14.5px; word-break: break-all; margin-bottom: 6px; }
     .sign-box {
       margin-top: 14px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       border: 2px solid var(--accent);
       border-radius: 12px;
       background: linear-gradient(90deg, #fffdf9 0%, var(--accent-soft) 100%);
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 20px;
     }
-    .sign-line {
-      min-width: 240px;
+    .sign-blank {
+      display: inline-block;
+      min-width: 260px;
+      height: 36px;
       border-bottom: 2px solid #221d18;
-      padding: 4px 12px 2px;
-      font-weight: 700;
-      font-size: 17px;
-      color: var(--accent);
+      vertical-align: bottom;
     }
     .print-only-text { display: none; }
+    .print-only-text.royal-print { color: var(--royal) !important; font-weight: 600; }
     .sec { display: none; }
     .sec.active { display: block; }
     @media (max-width: 860px) {
@@ -351,7 +355,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      aside, .tools, .nav-tabs, .no-print { display: none !important; }
+      aside, .tools, .nav-tabs, .no-print, .unit-suffix { display: none !important; }
       .sec { display: block !important; }
       body {
         display: block !important;
@@ -387,6 +391,7 @@
         margin-bottom: 6px !important;
       }
       label { margin: 5px 0 2px !important; font-size: 12pt !important; }
+      label.royal-lbl { color: var(--royal) !important; }
       .grid-2, .grid-3, .member-grid, .att-grid { gap: 6px !important; }
       .table-wrap { overflow: visible !important; margin-top: 4px !important; }
       table { min-width: 0 !important; width: 100% !important; font-size: 12pt !important; }
@@ -396,13 +401,14 @@
       tr { break-inside: avoid; page-break-inside: avoid; }
       input, textarea, select { display: none !important; }
       .print-only-text {
-        display: block !important;
+        display: inline !important;
         white-space: pre-wrap;
         word-break: break-word;
         padding: 2px 2px;
         font-size: 12.5pt !important;
       }
-      .sign-line { min-width: 180px; font-size: 13.5pt !important; }
+      div.print-only-text { display: block !important; }
+      .sign-blank { min-width: 220px; height: 32px; }
     }
   </style>
 </head>
@@ -459,7 +465,7 @@
     }
 
     function printDoc() {
-      alert("列印／存成 PDF 提示：在列印視窗中請勾選「背景圖形」，讓彩色區塊完整印出；內容會順暢連續排印，不浪費紙張。");
+      alert("列印／存成 PDF 提示：在列印視窗中，若左上或右上出現日期時間或標題，請點開「更多設定」將「頁首及頁尾」取消勾選，並勾選「背景圖形」。");
       window.print();
     }
 
@@ -603,7 +609,7 @@
           { b: "管理中心零用金(B)", t: "零用金", a: "$ 20,000", r: "" }
         ],
         tracking: [
-          { item: "115年01月動議六｜高樓層服勤人員配置", detail: "【案由】高樓層社區須配置具合格證照之服勤人員。\n【決議】12/07 聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續費用納入物業管理合約辦理。", report: "12/07 經管委會討論決議，聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續相關費用納入物業管理合約辦理。", status: "處理中" },
+          { item: "115年01月動議六｜高樓層服勤人員配置", detail: "【案由】配合新制法規配置具合格證照服勤人員。\n【決議】12/07 聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續費用納入物業管理合約辦理。", report: "12/07 經管委會討論決議，聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續相關費用納入物業管理合約辦理。", status: "處理中" },
           { item: "115年8月案二｜公設空調清洗保養", detail: "【案由】公設空調清洗保養。\n【決議】六票同意清洗，後續 7 票同意立群承作。", report: "12/07 各公設空調已於 12/04 全數清洗完成。", status: "已完成" },
           { item: "115年9月案一｜機車道出入口截水溝防滑改善", detail: "【案由】機車道出入口截水溝防滑改善。\n【決議】10/05 四票同意施作。", report: "12/07 原定 11/24 施作，因現場螺絲切割有異常，廠商將物品帶回重新加工，另外安排時間作業。", status: "處理中" },
           { item: "115年9月動議一｜A、B棟梯廳裝潢保護拆除", detail: "【案由】A、B棟梯廳裝潢保護保留期限與拆除。\n【決議】保留至 115年12月31日，請建設公司於 116年01月01日後安排拆除。", report: "10/05 已與大毅建設聯繫辦理裝潢保護拆除事宜，目前待建設公司確認拆除日期。", status: "處理中" },
@@ -621,7 +627,7 @@
           { no: "案三", title: "住戶意見單討論", desc: "詳如附件一。", res: "詳如附件一。" }
         ],
         extra: [
-          { no: "動議一", title: "自動販賣機增設常溫櫃討論", desc: "常溫櫃僅有一台易售罄，請討論是否向廠商申請增設一台常溫櫃。", res: "經管委會討論，請管理中心先確認大廳擺放空間及相關配合條件後，再提報後續處理。" },
+          { no: "動議一", title: "自動販賣機增設常溫櫃討論", desc: "常溫櫃僅有一台易售罄，討論是否增設一台常溫櫃。", res: "經管委會討論，請管理中心先確認大廳擺放空間及相關配合條件後，再提報後續處理。" },
           { no: "動議二", title: "116年度建築物公共安全檢查簽證及申報討論", desc: "每二年須辦理一次，116年度申報期間 1月1日至3月31日，報價單 28,350 元含稅（115/12/31 前確認可折抵 1,000 元）。", res: "經管委會討論，全數委員投票通過由大台中公共安全檢查有限公司協助辦理。" },
           { no: "動議三", title: "園藝保養續約及報價討論", desc: "綠禾園續約報價每月 22,000 元（未稅），每次需兩天施作且含颱風前後與即時協助。", res: "經管委會討論，請管理中心另洽廠商提供報價，並分別列出每年保養 10 次及 12 次之費用供參。" }
         ],
@@ -1247,19 +1253,23 @@
       document.getElementById("mSub").textContent = `${m.time} ｜ ${m.place} ｜ 主席：${m.chair} ｜ 記錄：${m.recorder}${m.nextTime ? " ｜ 下次會議：" + m.nextTime : ""}`;
     }
 
-    function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass) {
+    function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass, isRoyal) {
       const wrap = document.createElement("div");
       if (labelText) {
         const lbl = document.createElement("label");
         lbl.textContent = labelText;
+        if (isRoyal) lbl.className = "royal-lbl";
         wrap.appendChild(lbl);
       }
       const ctrl = document.createElement(isTextarea ? "textarea" : "input");
       if (!isTextarea) ctrl.type = "text";
-      if (extraClass) ctrl.className = extraClass;
+      const classes = [];
+      if (extraClass) classes.push(extraClass);
+      if (isRoyal) classes.push("royal-text");
+      if (classes.length) ctrl.className = classes.join(" ");
       ctrl.value = value ?? "";
       const pDiv = document.createElement("div");
-      pDiv.className = "print-only-text";
+      pDiv.className = "print-only-text" + (isRoyal ? " royal-print" : "");
       pDiv.textContent = value ?? "";
       ctrl.addEventListener("input", () => {
         pDiv.textContent = ctrl.value;
@@ -1281,8 +1291,9 @@
       inp.type = "number";
       inp.value = numVal ?? 0;
       const unit = document.createElement("span");
+      unit.className = "unit-suffix";
       unit.textContent = "戶";
-      const pDiv = document.createElement("div");
+      const pDiv = document.createElement("span");
       pDiv.className = "print-only-text";
       pDiv.textContent = `${numVal ?? 0}戶`;
       inp.addEventListener("input", () => {
@@ -1307,17 +1318,16 @@
 
       const right = document.createElement("div");
       right.style.display = "flex";
-      right.style.alignItems = "center";
+      right.style.alignItems = "flex-end";
       right.style.gap = "10px";
       const sLbl = document.createElement("strong");
       sLbl.textContent = "主席核示／主任委員簽名：";
-      const sLine = document.createElement("span");
-      sLine.className = "sign-line";
-      sLine.textContent = m.chair || "主任委員";
-      right.append(sLbl, sLine);
+      const sBlank = document.createElement("span");
+      sBlank.className = "sign-blank";
+      right.append(sLbl, sBlank);
 
       box.append(left, right);
-      return { box, nextSpan, sLine };
+      return { box, nextSpan };
     }
 
     function renderStage() {
@@ -1338,8 +1348,6 @@
         paintHero();
         sigA.nextSpan.textContent = m.nextTime || "（待排定）";
         sigB.nextSpan.textContent = m.nextTime || "（待排定）";
-        sigA.sLine.textContent = m.chair || "主任委員";
-        sigB.sLine.textContent = m.chair || "主任委員";
       }
 
       // --- 壹～貳、會議與社區概況 ---
@@ -1356,13 +1364,13 @@
       const g2 = document.createElement("div");
       g2.className = "grid-2";
       g2.append(
-        makeTextField("左側選單名稱", m.menuLabel, v => { m.menuLabel = v; saveStore(); renderNav(); }, true, "long-field"),
-        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); syncSigs(); }, true, "long-field"),
-        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); syncSigs(); }, true, "long-field"),
-        makeTextField("下次會議時間", m.nextTime, v => { m.nextTime = v; saveStore(); syncSigs(); }, true, "long-field"),
-        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); syncSigs(); }, true, "long-field"),
-        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); syncSigs(); }, true, "long-field"),
-        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); syncSigs(); }, true, "long-field")
+        makeTextField("左側選單名稱", m.menuLabel, v => { m.menuLabel = v; saveStore(); renderNav(); }, true, "long-field", false),
+        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); syncSigs(); }, true, "long-field", false),
+        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); syncSigs(); }, true, "long-field", false),
+        makeTextField("下次會議時間", m.nextTime, v => { m.nextTime = v; saveStore(); syncSigs(); }, true, "long-field", false),
+        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); syncSigs(); }, true, "long-field", false),
+        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); syncSigs(); }, true, "long-field", false),
+        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); syncSigs(); }, true, "long-field", false)
       );
       card1.appendChild(g2);
 
@@ -1428,8 +1436,8 @@
       });
 
       card1.append(memGrid, memBanner);
-      card1.appendChild(makeTextField("列席人員", m.guest, v => { m.guest = v; saveStore(); }, true, "long-field"));
-      card1.appendChild(makeTextField("壹、主席致詞", m.speech, v => { m.speech = v; saveStore(); }, true, ""));
+      card1.appendChild(makeTextField("列席人員", m.guest, v => { m.guest = v; saveStore(); }, true, "long-field", false));
+      card1.appendChild(makeTextField("壹、主席致詞", m.speech, v => { m.speech = v; saveStore(); }, true, "", false));
       secInfo.appendChild(card1);
 
       // 貳、社區概況報告
@@ -1444,7 +1452,7 @@
         m.statPeriod = v;
         h2_2.textContent = `貳、社區概況報告（統計基準：${v}）`;
         saveStore();
-      }, false, ""));
+      }, false, "", false));
 
       const occStrong = document.createElement("strong");
       occStrong.style.color = "var(--accent)";
@@ -1504,7 +1512,7 @@
         makeNumberRow("裝潢中", c.renoDoing, n => { c.renoDoing = n; saveStore(); })
       );
       boxReno.appendChild(rGrid);
-      boxReno.appendChild(makeTextField("裝潢中戶別備註", c.renoActiveText || "", v => { c.renoActiveText = v; saveStore(); }, false, ""));
+      boxReno.appendChild(makeTextField("裝潢中戶別備註", c.renoActiveText || "", v => { c.renoActiveText = v; saveStore(); }, false, "", false));
       card2.appendChild(boxReno);
 
       // 公設使用情形
@@ -1527,8 +1535,9 @@
         const tdTot = document.createElement("td");
         const sumVal = (Number(f.baseTotal) || 0) + (Number(f.cur) || 0);
         const totStrong = document.createElement("strong");
+        totStrong.className = "no-print";
         totStrong.textContent = sumVal;
-        const totPrint = document.createElement("div");
+        const totPrint = document.createElement("span");
         totPrint.className = "print-only-text";
         totPrint.textContent = sumVal;
         tdTot.append(totStrong, totPrint);
@@ -1545,7 +1554,7 @@
           const inp = document.createElement("input");
           inp.type = "number";
           inp.value = getter() ?? 0;
-          const p = document.createElement("div");
+          const p = document.createElement("span");
           p.className = "print-only-text";
           p.textContent = getter() ?? 0;
           inp.addEventListener("input", () => {
@@ -1585,7 +1594,7 @@
         const tr = document.createElement("tr");
         ["q", "d", "p", "u", "a"].forEach(key => {
           const td = document.createElement("td");
-          td.appendChild(makeTextField("", q[key], v => { q[key] = v; saveStore(); }, false, ""));
+          td.appendChild(makeTextField("", q[key], v => { q[key] = v; saveStore(); }, false, "", false));
           tr.appendChild(td);
         });
         feeTbody.appendChild(tr);
@@ -1642,7 +1651,7 @@
       m.vendors.forEach(v => {
         const tr = document.createElement("tr");
         const tdN = document.createElement("td");
-        tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field"));
+        tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field", false));
 
         const tdP = document.createElement("td");
         tdP.className = "col-period";
@@ -1658,18 +1667,18 @@
           }
         }
         paintBadge();
-        tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, ""));
+        tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "", false));
         tdP.appendChild(badgeP);
 
         const tdF = document.createElement("td");
-        tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
+        tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field", false));
 
         const tdC = document.createElement("td");
-        tdC.appendChild(makeTextField("", v.c, val => { v.c = val; saveStore(); }, true, "long-field"));
+        tdC.appendChild(makeTextField("", v.c, val => { v.c = val; saveStore(); }, true, "long-field", false));
 
         const tdR = document.createElement("td");
         tdR.className = "col-note";
-        tdR.appendChild(makeTextField("", v.r, val => { v.r = val; saveStore(); }, true, "long-field"));
+        tdR.appendChild(makeTextField("", v.r, val => { v.r = val; saveStore(); }, true, "long-field", false));
 
         tr.append(tdN, tdP, tdF, tdC, tdR);
         vTbody.appendChild(tr);
@@ -1712,13 +1721,13 @@
       m.accounts.forEach(ac => {
         const tr = document.createElement("tr");
         const tdB = document.createElement("td");
-        tdB.appendChild(makeTextField("", ac.b, val => { ac.b = val; saveStore(); }, true, "long-field"));
+        tdB.appendChild(makeTextField("", ac.b, val => { ac.b = val; saveStore(); }, true, "long-field", false));
         const tdT = document.createElement("td");
-        tdT.appendChild(makeTextField("", ac.t, val => { ac.t = val; saveStore(); }, false, ""));
+        tdT.appendChild(makeTextField("", ac.t, val => { ac.t = val; saveStore(); }, false, "", false));
         const tdAmt = document.createElement("td");
-        tdAmt.appendChild(makeTextField("", ac.a, val => { ac.a = val; saveStore(); refreshAssets(); }, false, ""));
+        tdAmt.appendChild(makeTextField("", ac.a, val => { ac.a = val; saveStore(); refreshAssets(); }, false, "", false));
         const tdR = document.createElement("td");
-        tdR.appendChild(makeTextField("", ac.r, val => { ac.r = val; saveStore(); }, true, "long-field"));
+        tdR.appendChild(makeTextField("", ac.r, val => { ac.r = val; saveStore(); }, true, "long-field", false));
         tr.append(tdB, tdT, tdAmt, tdR);
         aTbody.appendChild(tr);
       });
@@ -1758,7 +1767,7 @@
         const titleWrap = document.createElement("div");
         titleWrap.style.flex = "1";
         titleWrap.style.minWidth = "240px";
-        titleWrap.appendChild(makeTextField("", t.item, val => { t.item = val; saveStore(); }, true, "long-field"));
+        titleWrap.appendChild(makeTextField("", t.item, val => { t.item = val; saveStore(); }, true, "long-field", false));
 
         const right = document.createElement("div");
         const tag = document.createElement("span");
@@ -1782,10 +1791,10 @@
         right.append(tag, sel);
         top.append(titleWrap, right);
 
-        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "");
+        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "", true);
         detField.querySelector("textarea").style.minHeight = "105px";
 
-        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "");
+        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "", false);
         repField.querySelector("textarea").style.minHeight = "95px";
 
         const delWrap = document.createElement("div");
@@ -1832,8 +1841,8 @@
           const g = document.createElement("div");
           g.className = "grid-2";
           g.append(
-            makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, ""),
-            makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field")
+            makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, "", false),
+            makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", false)
           );
           const delWrap = document.createElement("div");
           delWrap.className = "no-print";
@@ -1847,8 +1856,8 @@
 
           box.append(
             g,
-            makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, ""),
-            makeTextField("決議", item.res, v => { item.res = v; saveStore(); }, true, ""),
+            makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, "", false),
+            makeTextField("決議", item.res, v => { item.res = v; saveStore(); }, true, "", true),
             delWrap
           );
           cCard.appendChild(box);
@@ -1889,9 +1898,9 @@
         const g3L = document.createElement("div");
         g3L.className = "grid-3";
         g3L.append(
-          makeTextField("提案編號", lt.no, v => { lt.no = v; saveStore(); }, false, ""),
-          makeTextField("日期", lt.date, v => { lt.date = v; saveStore(); }, false, ""),
-          makeTextField("住戶戶別", lt.unit, v => { lt.unit = v; saveStore(); }, false, "")
+          makeTextField("提案編號", lt.no, v => { lt.no = v; saveStore(); }, false, "", false),
+          makeTextField("日期", lt.date, v => { lt.date = v; saveStore(); }, false, "", false),
+          makeTextField("住戶戶別", lt.unit, v => { lt.unit = v; saveStore(); }, false, "", false)
         );
         const delWrap = document.createElement("div");
         delWrap.className = "no-print";
@@ -1905,9 +1914,9 @@
 
         box.append(
           g3L,
-          makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field"),
-          makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, ""),
-          makeTextField("決議", lt.res, v => { lt.res = v; saveStore(); }, true, ""),
+          makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field", false),
+          makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, "", false),
+          makeTextField("決議", lt.res, v => { lt.res = v; saveStore(); }, true, "", true),
           delWrap
         );
         cardL.appendChild(box);
@@ -1984,7 +1993,6 @@
       secAttach.appendChild(cardF);
       stage.appendChild(secAttach);
 
-      // 結尾下次會議時間與主任委員簽名框
       stage.appendChild(sigB.box);
 
       applyTab();
@@ -2158,7 +2166,7 @@
         out.push(`  決議：${lt.res}`);
       });
       out.push("", `下次會議時間：${m.nextTime || "（待排定）"}`);
-      out.push(`主席核示／主任委員簽名：${m.chair || ""}`);
+      out.push("主席核示／主任委員簽名：");
       navigator.clipboard.writeText(out.join("\n")).then(() => alert("已複製完整會議紀錄！"));
     }
 
