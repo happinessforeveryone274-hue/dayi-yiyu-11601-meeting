@@ -148,6 +148,11 @@
       border-color: #9a441e;
       color: #fff;
     }
+    button.btn.teal-btn {
+      background: linear-gradient(135deg, #1f6f68, #2b8a82);
+      border-color: #1f6f68;
+      color: #fff;
+    }
     button.btn.danger { color: #9f1239; border-color: #fecdd3; background: #fff1f2; }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .ntab {
@@ -198,6 +203,15 @@
       background: linear-gradient(90deg, var(--plum-soft) 0%, #fdf4ff 100%);
       border-left-color: var(--plum);
     }
+    .prog-box {
+      background: #fff9f0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      font-size: 15.5px;
+    }
+    .prog-box div { margin: 3px 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .member-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 6px; }
@@ -347,6 +361,8 @@
     .print-only-text.royal-print { color: var(--royal) !important; font-weight: 600; }
     .sec { display: none; }
     .sec.active { display: block; }
+    body.print-packet .minutes-only { display: none !important; }
+    body.print-minutes .packet-only { display: none !important; }
     @media (max-width: 860px) {
       body { flex-direction: column; }
       aside { width: 100%; }
@@ -385,7 +401,7 @@
       }
       .hero h1 { font-size: 16pt !important; }
       .hero p { font-size: 12.5pt !important; margin-top: 3px !important; }
-      .card, .item-box, .overview-box, .member-row, .att-card, .asset-banner, .warn-banner, .stat-banner, .sign-box {
+      .card, .item-box, .overview-box, .member-row, .att-card, .asset-banner, .warn-banner, .stat-banner, .sign-box, .prog-box {
         box-shadow: none !important;
         margin-bottom: 7px !important;
         padding: 8px 10px !important;
@@ -415,10 +431,12 @@
       }
       div.print-only-text { display: block !important; }
       .sign-blank { min-width: 220px; height: 32px; }
+      body.print-packet .minutes-only { display: none !important; }
+      body.print-minutes .packet-only { display: none !important; }
     }
   </style>
 </head>
-<body>
+<body class="print-minutes">
   <aside class="no-print">
     <div class="brand">
       <div class="brand-h">大毅人人幸福管理委員會</div>
@@ -443,7 +461,9 @@
       </div>
       <div class="tools no-print">
         <button class="btn primary" onclick="copyMinutes()">一鍵複製會議紀錄</button>
-        <button class="btn" onclick="printDoc()">列印／存成 PDF</button>
+        <button class="btn teal-btn" onclick="choosePdfMode()">列印／存成 PDF</button>
+        <button class="btn" onclick="printAsMode('packet')">會前資料 PDF</button>
+        <button class="btn" onclick="printAsMode('minutes')">會議紀錄 PDF</button>
         <button class="btn danger" onclick="resetHistory()">還原全部歷史紀錄</button>
       </div>
     </div>
@@ -470,8 +490,21 @@
       document.documentElement.style.setProperty("--fs", FONT_STEPS[fontIdx]);
     }
 
-    function printDoc() {
-      alert("列印／存成 PDF 提示：在列印視窗中，若左上或右上出現日期時間或標題，請點開「更多設定」將「頁首及頁尾」取消勾選，並勾選「背景圖形」。");
+    function choosePdfMode() {
+      const pick = prompt("請選擇要產出 PDF 的版本：\n輸入 1 ＝ 會前資料（給委員審閱，決議留白）\n輸入 2 ＝ 會議紀錄（完整決議與簽名）", "1");
+      if (pick === "1") {
+        printAsMode("packet");
+      } else if (pick === "2") {
+        printAsMode("minutes");
+      }
+    }
+
+    function printAsMode(mode) {
+      document.body.classList.remove("print-minutes", "print-packet");
+      document.body.classList.add(mode === "packet" ? "print-packet" : "print-minutes");
+      renderStage();
+      const label = mode === "packet" ? "會前資料（會議通知單＋審閱版）" : "會議紀錄";
+      alert(`即將產出【${label}】PDF。在列印視窗中，若左上或右上出現日期時間或標題，請點開「更多設定」將「頁首及頁尾」取消勾選，並勾選「背景圖形」。`);
       window.print();
     }
 
@@ -511,6 +544,7 @@
         id: "116-01",
         menuLabel: "116年01月份例會（開會中）",
         title: "大毅人人幸福社區第二屆管理委員會116年01月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 116年01月份例會會議資料",
         time: "116年01月04日(星期一) 19:30",
         nextTime: "116年02月01日(星期一) 19:30",
         place: "三樓多功能室",
@@ -570,6 +604,7 @@
         id: "115-12",
         menuLabel: "115年12月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年12月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年12月份例會會議資料",
         time: "115年12月07日(星期一) 19:30",
         nextTime: "116年01月04日(星期一) 19:30",
         place: "三樓多功能室",
@@ -650,6 +685,7 @@
         id: "115-11",
         menuLabel: "115年11月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年11月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年11月份例會會議資料",
         time: "115年11月09日(星期一) 19:30",
         nextTime: "115年12月07日(星期一) 19:30",
         place: "二樓書香閱覽室Ⅰ",
@@ -726,6 +762,7 @@
         id: "115-10",
         menuLabel: "115年10月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年10月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年10月份例會會議資料",
         time: "115年10月05日(星期一) 19:30",
         nextTime: "115年11月09日(星期一) 19:30",
         place: "二樓生活廚房",
@@ -806,6 +843,7 @@
         id: "115-09",
         menuLabel: "115年09月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年09月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年09月份例會會議資料",
         time: "115年09月07日(星期一) 19:30",
         nextTime: "115年10月05日(星期一) 19:30",
         place: "三樓多功能室",
@@ -888,6 +926,7 @@
         id: "115-08",
         menuLabel: "115年08月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年08月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年08月份例會會議資料",
         time: "115年08月10日(星期一) 19:30",
         nextTime: "115年09月07日(星期一) 19:30",
         place: "三樓多功能室",
@@ -968,6 +1007,7 @@
         id: "115-07",
         menuLabel: "115年07月份例會",
         title: "大毅人人幸福社區第二屆管理委員會115年07月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年07月份例會會議資料",
         time: "115年07月06日(星期一) 19:30",
         nextTime: "115年08月10日(星期一) 19:30",
         place: "三樓多功能室",
@@ -1055,6 +1095,7 @@
         id: "115-06",
         menuLabel: "115年06月份例會",
         title: "大毅人人幸福社區第一屆管理委員會115年06月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第一屆管理委員會 115年06月份例會會議資料",
         time: "115年06月08日(星期一) 19:30",
         nextTime: "115年07月06日(星期一) 19:30",
         place: "三樓多功能室",
@@ -1150,6 +1191,10 @@
 
     function curM() {
       return data.find(x => x.id === curId) || data[0];
+    }
+
+    function isPacketMode() {
+      return document.body.classList.contains("print-packet");
     }
 
     function getMemberSummary(m) {
@@ -1255,11 +1300,13 @@
 
     function paintHero() {
       const m = curM();
-      document.getElementById("mTitle").textContent = m.title;
+      const pkt = isPacketMode();
+      const heading = pkt ? (m.packetTitle || m.menuLabel + " 會議資料") : m.title;
+      document.getElementById("mTitle").textContent = heading;
       document.getElementById("mSub").textContent = `${m.time} ｜ ${m.place} ｜ 主席：${m.chair} ｜ 記錄：${m.recorder}${m.nextTime ? " ｜ 下次會議：" + m.nextTime : ""}`;
     }
 
-    function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass, isRoyal) {
+    function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass, isRoyal, blankOnPacket) {
       const wrap = document.createElement("div");
       if (labelText) {
         const lbl = document.createElement("label");
@@ -1276,9 +1323,10 @@
       ctrl.value = value ?? "";
       const pDiv = document.createElement("div");
       pDiv.className = "print-only-text" + (isRoyal ? " royal-print" : "");
-      pDiv.textContent = value ?? "";
+      const pkt = isPacketMode() && blankOnPacket;
+      pDiv.textContent = pkt ? "（會前資料／待會中決議）" : (value ?? "");
       ctrl.addEventListener("input", () => {
-        pDiv.textContent = ctrl.value;
+        if (!pkt) pDiv.textContent = ctrl.value;
         onChangeFn(ctrl.value);
       });
       wrap.append(ctrl, pDiv);
@@ -1314,7 +1362,7 @@
 
     function buildSignatureBox(m, onNextTimeChange) {
       const box = document.createElement("div");
-      box.className = "sign-box";
+      box.className = "sign-box minutes-only";
 
       const left = document.createElement("div");
       left.style.display = "flex";
@@ -1358,6 +1406,8 @@
       paintHero();
       const m = curM();
       if (typeof m.nextTime !== "string") m.nextTime = "";
+      if (typeof m.packetTitle !== "string") m.packetTitle = `${m.menuLabel} 會議資料`;
+      const pkt = isPacketMode();
       const c = m.counts;
       const occRate = calcOccupancyRate(c);
       const atts = Array.isArray(m.attachments) ? m.attachments : [];
@@ -1385,24 +1435,41 @@
       secInfo.className = "sec";
       secInfo.dataset.tab = "info";
 
+      // 會前資料專用：會議程序區塊
+      const progCard = document.createElement("div");
+      progCard.className = "card packet-only";
+      progCard.innerHTML = `
+        <h2 class="teal-h">會議程序（會前審閱版）</h2>
+        <div class="prog-box">
+          <div>壹、主席致詞暨宣布會議開始</div>
+          <div>貳、社區概況報告（含公設使用、管理費收取、履約廠商與財務報告）</div>
+          <div>參、前期會議議題執行情形</div>
+          <div>肆、議題討論：${(m.topics || []).map(t => `${t.no}、${t.title}`).join("；")}</div>
+          <div>伍、臨時動議</div>
+          <div>陸、主席宣布散會暨下次會議時間（${m.nextTime || "待定"}）</div>
+        </div>
+      `;
+      secInfo.appendChild(progCard);
+
       const card1 = document.createElement("div");
       card1.className = "card";
       const h2_1 = document.createElement("h2");
       h2_1.textContent = "壹、會議基本資訊與主席致詞";
       card1.appendChild(h2_1);
 
-      topNextField = makeTextField("下次會議時間", m.nextTime, v => { saveStore(); syncNextEverywhere(v); }, true, "long-field", false);
+      topNextField = makeTextField("下次會議時間", m.nextTime, v => { saveStore(); syncNextEverywhere(v); }, true, "long-field", false, false);
 
       const g2 = document.createElement("div");
       g2.className = "grid-2";
       g2.append(
-        makeTextField("左側選單名稱", m.menuLabel, v => { m.menuLabel = v; saveStore(); renderNav(); }, true, "long-field", false),
-        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); paintHero(); }, true, "long-field", false),
-        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); paintHero(); }, true, "long-field", false),
+        makeTextField("左側選單名稱", m.menuLabel, v => { m.menuLabel = v; saveStore(); renderNav(); }, true, "long-field", false, false),
+        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); paintHero(); }, true, "long-field", false, false),
+        makeTextField("會前會議資料標題", m.packetTitle, v => { m.packetTitle = v; saveStore(); paintHero(); }, true, "long-field", false, false),
+        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); paintHero(); }, true, "long-field", false, false),
         topNextField,
-        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); paintHero(); }, true, "long-field", false),
-        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); paintHero(); }, true, "long-field", false),
-        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); paintHero(); }, true, "long-field", false)
+        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); paintHero(); }, true, "long-field", false, false),
+        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); paintHero(); }, true, "long-field", false, false),
+        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); paintHero(); }, true, "long-field", false, false)
       );
       card1.appendChild(g2);
 
@@ -1416,6 +1483,10 @@
       memBanner.className = "stat-banner";
 
       function refreshMemberBanner() {
+        if (pkt) {
+          memBanner.textContent = `應出席委員 7 員 ｜ 實際出席：____ 員 ｜ 委託出席：____ 員 ｜ 合計：____ 員`;
+          return;
+        }
         const s = getMemberSummary(m);
         memBanner.textContent = `出席 ${s.attCount} 員（${s.attText}）｜委託 ${s.prxCount} 員（${s.prxText}）｜未出席（${s.absText}）｜合計 ${s.totalCount}／7 員（${s.quorumOk ? "已達法定開議人數" : "未達法定開議人數"}）`;
       }
@@ -1443,7 +1514,7 @@
 
         const pDiv = document.createElement("div");
         pDiv.className = "print-only-text";
-        pDiv.textContent = `${mb.role} ${mb.name}（${mb.status}）`;
+        pDiv.textContent = pkt ? `${mb.role} ${mb.name}` : `${mb.role} ${mb.name}（${mb.status}）`;
 
         nameInp.addEventListener("input", () => {
           mb.name = nameInp.value;
@@ -1451,14 +1522,14 @@
             m.chair = `主任委員 ${mb.name}`;
             paintHero();
           }
-          pDiv.textContent = `${mb.role} ${mb.name}（${mb.status}）`;
+          pDiv.textContent = pkt ? `${mb.role} ${mb.name}` : `${mb.role} ${mb.name}（${mb.status}）`;
           saveStore();
           refreshMemberBanner();
         });
 
         sel.addEventListener("change", () => {
           mb.status = sel.value;
-          pDiv.textContent = `${mb.role} ${mb.name}（${mb.status}）`;
+          pDiv.textContent = pkt ? `${mb.role} ${mb.name}` : `${mb.role} ${mb.name}（${mb.status}）`;
           saveStore();
           refreshMemberBanner();
         });
@@ -1468,8 +1539,8 @@
       });
 
       card1.append(memGrid, memBanner);
-      card1.appendChild(makeTextField("列席人員", m.guest, v => { m.guest = v; saveStore(); }, true, "long-field", false));
-      card1.appendChild(makeTextField("壹、主席致詞", m.speech, v => { m.speech = v; saveStore(); }, true, "", false));
+      card1.appendChild(makeTextField("列席人員", m.guest, v => { m.guest = v; saveStore(); }, true, "long-field", false, false));
+      card1.appendChild(makeTextField("壹、主席致詞", m.speech, v => { m.speech = v; saveStore(); }, true, "", false, false));
       secInfo.appendChild(card1);
 
       // 貳、社區概況報告
@@ -1484,7 +1555,7 @@
         m.statPeriod = v;
         h2_2.textContent = `貳、社區概況報告（統計基準：${v}）`;
         saveStore();
-      }, false, "", false));
+      }, false, "", false, false));
 
       const occStrong = document.createElement("strong");
       occStrong.style.color = "var(--accent)";
@@ -1544,7 +1615,7 @@
         makeNumberRow("裝潢中", c.renoDoing, n => { c.renoDoing = n; saveStore(); })
       );
       boxReno.appendChild(rGrid);
-      boxReno.appendChild(makeTextField("裝潢中戶別備註", c.renoActiveText || "", v => { c.renoActiveText = v; saveStore(); }, false, "", false));
+      boxReno.appendChild(makeTextField("裝潢中戶別備註", c.renoActiveText || "", v => { c.renoActiveText = v; saveStore(); }, false, "", false, false));
       card2.appendChild(boxReno);
 
       // 公設使用情形
@@ -1626,7 +1697,7 @@
         const tr = document.createElement("tr");
         ["q", "d", "p", "u", "a"].forEach(key => {
           const td = document.createElement("td");
-          td.appendChild(makeTextField("", q[key], v => { q[key] = v; saveStore(); }, false, "", false));
+          td.appendChild(makeTextField("", q[key], v => { q[key] = v; saveStore(); }, false, "", false, false));
           tr.appendChild(td);
         });
         feeTbody.appendChild(tr);
@@ -1683,7 +1754,7 @@
       m.vendors.forEach(v => {
         const tr = document.createElement("tr");
         const tdN = document.createElement("td");
-        tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field", false));
+        tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field", false, false));
 
         const tdP = document.createElement("td");
         tdP.className = "col-period";
@@ -1699,18 +1770,18 @@
           }
         }
         paintBadge();
-        tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "", false));
+        tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "", false, false));
         tdP.appendChild(badgeP);
 
         const tdF = document.createElement("td");
-        tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field", false));
+        tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field", false, false));
 
         const tdC = document.createElement("td");
-        tdC.appendChild(makeTextField("", v.c, val => { v.c = val; saveStore(); }, true, "long-field", false));
+        tdC.appendChild(makeTextField("", v.c, val => { v.c = val; saveStore(); }, true, "long-field", false, false));
 
         const tdR = document.createElement("td");
         tdR.className = "col-note";
-        tdR.appendChild(makeTextField("", v.r, val => { v.r = val; saveStore(); }, true, "long-field", false));
+        tdR.appendChild(makeTextField("", v.r, val => { v.r = val; saveStore(); }, true, "long-field", false, false));
 
         tr.append(tdN, tdP, tdF, tdC, tdR);
         vTbody.appendChild(tr);
@@ -1753,13 +1824,13 @@
       m.accounts.forEach(ac => {
         const tr = document.createElement("tr");
         const tdB = document.createElement("td");
-        tdB.appendChild(makeTextField("", ac.b, val => { ac.b = val; saveStore(); }, true, "long-field", false));
+        tdB.appendChild(makeTextField("", ac.b, val => { ac.b = val; saveStore(); }, true, "long-field", false, false));
         const tdT = document.createElement("td");
-        tdT.appendChild(makeTextField("", ac.t, val => { ac.t = val; saveStore(); }, false, "", false));
+        tdT.appendChild(makeTextField("", ac.t, val => { ac.t = val; saveStore(); }, false, "", false, false));
         const tdAmt = document.createElement("td");
-        tdAmt.appendChild(makeTextField("", ac.a, val => { ac.a = val; saveStore(); refreshAssets(); }, false, "", false));
+        tdAmt.appendChild(makeTextField("", ac.a, val => { ac.a = val; saveStore(); refreshAssets(); }, false, "", false, false));
         const tdR = document.createElement("td");
-        tdR.appendChild(makeTextField("", ac.r, val => { ac.r = val; saveStore(); }, true, "long-field", false));
+        tdR.appendChild(makeTextField("", ac.r, val => { ac.r = val; saveStore(); }, true, "long-field", false, false));
         tr.append(tdB, tdT, tdAmt, tdR);
         aTbody.appendChild(tr);
       });
@@ -1799,7 +1870,7 @@
         const titleWrap = document.createElement("div");
         titleWrap.style.flex = "1";
         titleWrap.style.minWidth = "240px";
-        titleWrap.appendChild(makeTextField("", t.item, val => { t.item = val; saveStore(); }, true, "long-field", false));
+        titleWrap.appendChild(makeTextField("", t.item, val => { t.item = val; saveStore(); }, true, "long-field", false, false));
 
         const right = document.createElement("div");
         const tag = document.createElement("span");
@@ -1823,10 +1894,10 @@
         right.append(tag, sel);
         top.append(titleWrap, right);
 
-        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "", true);
+        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "", true, false);
         detField.querySelector("textarea").style.minHeight = "105px";
 
-        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "", false);
+        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "", false, false);
         repField.querySelector("textarea").style.minHeight = "95px";
 
         const delWrap = document.createElement("div");
@@ -1873,8 +1944,8 @@
           const g = document.createElement("div");
           g.className = "grid-2";
           g.append(
-            makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, "", false),
-            makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", false)
+            makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, "", false, false),
+            makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", false, false)
           );
           const delWrap = document.createElement("div");
           delWrap.className = "no-print";
@@ -1888,8 +1959,8 @@
 
           box.append(
             g,
-            makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, "", false),
-            makeTextField("決議", item.res, v => { item.res = v; saveStore(); }, true, "", true),
+            makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, "", false, false),
+            makeTextField(pkt ? "決議（會前審閱留白）" : "決議", item.res, v => { item.res = v; saveStore(); }, true, "", true, true),
             delWrap
           );
           cCard.appendChild(box);
@@ -1930,9 +2001,9 @@
         const g3L = document.createElement("div");
         g3L.className = "grid-3";
         g3L.append(
-          makeTextField("提案編號", lt.no, v => { lt.no = v; saveStore(); }, false, "", false),
-          makeTextField("日期", lt.date, v => { lt.date = v; saveStore(); }, false, "", false),
-          makeTextField("住戶戶別", lt.unit, v => { lt.unit = v; saveStore(); }, false, "", false)
+          makeTextField("提案編號", lt.no, v => { lt.no = v; saveStore(); }, false, "", false, false),
+          makeTextField("日期", lt.date, v => { lt.date = v; saveStore(); }, false, "", false, false),
+          makeTextField("住戶戶別", lt.unit, v => { lt.unit = v; saveStore(); }, false, "", false, false)
         );
         const delWrap = document.createElement("div");
         delWrap.className = "no-print";
@@ -1946,9 +2017,9 @@
 
         box.append(
           g3L,
-          makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field", false),
-          makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, "", false),
-          makeTextField("決議", lt.res, v => { lt.res = v; saveStore(); }, true, "", true),
+          makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field", false, false),
+          makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, "", false, false),
+          makeTextField(pkt ? "決議（會前審閱留白）" : "決議", lt.res, v => { lt.res = v; saveStore(); }, true, "", true, true),
           delWrap
         );
         cardL.appendChild(box);
@@ -2074,6 +2145,7 @@
       next.id = code.trim();
       next.menuLabel = label.trim();
       next.title = `大毅人人幸福社區第二屆管理委員會${label.trim().replace("例會", "第一次會議紀錄")}`;
+      next.packetTitle = `大毅人人幸福第二屆管理委員會 ${label.trim()} 會議資料`;
       next.time = top.nextTime || "116年02月01日(星期一) 19:30";
       next.nextTime = "";
       next.members = top.members.map(mb => ({ ...mb, status: "出席" }));
