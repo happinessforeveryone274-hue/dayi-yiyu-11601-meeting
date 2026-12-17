@@ -330,6 +330,12 @@
       flex-wrap: wrap;
       gap: 20px;
     }
+    .next-edit-inp {
+      width: 280px !important;
+      display: inline-block !important;
+      padding: 6px 10px !important;
+      font-size: 15.5px !important;
+    }
     .sign-blank {
       display: inline-block;
       min-width: 260px;
@@ -627,7 +633,7 @@
           { no: "案三", title: "住戶意見單討論", desc: "詳如附件一。", res: "詳如附件一。" }
         ],
         extra: [
-          { no: "動議一", title: "自動販賣機增設常溫櫃討論", desc: "常溫櫃僅有一台易售罄，討論是否增設一台常溫櫃。", res: "經管委會討論，請管理中心先確認大廳擺放空間及相關配合條件後，再提報後續處理。" },
+          { no: "動議一", title: "自動販賣機增設常溫櫃討論", desc: "常溫櫃僅有一台易售罄，請討論是否向廠商申請增設一台常溫櫃。", res: "經管委會討論，請管理中心先確認大廳擺放空間及相關配合條件後，再提報後續處理。" },
           { no: "動議二", title: "116年度建築物公共安全檢查簽證及申報討論", desc: "每二年須辦理一次，116年度申報期間 1月1日至3月31日，報價單 28,350 元含稅（115/12/31 前確認可折抵 1,000 元）。", res: "經管委會討論，全數委員投票通過由大台中公共安全檢查有限公司協助辦理。" },
           { no: "動議三", title: "園藝保養續約及報價討論", desc: "綠禾園續約報價每月 22,000 元（未稅），每次需兩天施作且含颱風前後與即時協助。", res: "經管委會討論，請管理中心另洽廠商提供報價，並分別列出每年保養 10 次及 12 次之費用供參。" }
         ],
@@ -929,7 +935,7 @@
         tracking: [
           { item: "六月動議九｜社區網路合約廠商", detail: "【案由】社區網路合約廠商。\n【決議】洽談簽約並確認公設與地下室Wi-Fi。", report: "08/10 廠商於7/28安裝時發現設備不符，需另外重新申請。", status: "處理中" },
           { item: "十月提案十一｜環保室外門常常沒有關", detail: "【案由】環保室外門常常沒有關。\n【決議】洽詢改善方式。", report: "08/10 地下室警示燈待修正角度、警示聲改為五秒；機車區加裝三組廣角鏡；二樓監視器8/2線路已拉好。", status: "處理中" },
-          { item: "115年1月動議六｜高樓層服勤人員配置", detail: "【案由】配置具合格證照之服勤人員。\n【決議】同意由社區支應聘任及必要費用。", report: "08/10 已於7月22日提報完成，尚需徵求一名服勤人員。", status: "處理中" },
+          { item: "115年1月動議六｜高樓層服勤人員配置", detail: "【案由】配置具合格證照服勤人員。\n【決議】同意由社區支應聘任及必要費用。", report: "08/10 已於7月22日提報完成，尚需徵求一名服勤人員。", status: "處理中" },
           { item: "115年5月案三｜機車位規劃討論", detail: "【案由】機車位重新規劃。\n【決議】辦理臨時區分所有權人會議。", report: "08/10 第二屆第一次臨時區分所有權人會議已完成。", status: "已完成" },
           { item: "115年6月案一｜社區管理服務續約評估", detail: "【案由】伯克錸物業契約續約評估。\n【決議】辦理續聘評估。", report: "08/10 物業合約已於7/31送法顧審閱，8/9收到回覆，待物業法顧確認。", status: "處理中" },
           { item: "115年6月動議二｜中秋節活動", detail: "【案由】9/19下午四點中秋節活動與外燴。\n【決議】洽詢外燴方案。", report: "08/10 外燴廠商8/3訂金已付款，公設暫停開放公告及活動安排完成。", status: "處理中" },
@@ -1306,15 +1312,33 @@
       return row;
     }
 
-    function buildSignatureBox(m) {
+    function buildSignatureBox(m, onNextTimeChange) {
       const box = document.createElement("div");
       box.className = "sign-box";
 
       const left = document.createElement("div");
-      left.innerHTML = `<strong>下次會議時間：</strong>`;
-      const nextSpan = document.createElement("span");
-      nextSpan.textContent = m.nextTime || "（待排定）";
-      left.appendChild(nextSpan);
+      left.style.display = "flex";
+      left.style.alignItems = "center";
+      left.style.flexWrap = "wrap";
+      left.style.gap = "8px";
+      const nLbl = document.createElement("strong");
+      nLbl.textContent = "下次會議時間：";
+      const nInp = document.createElement("input");
+      nInp.type = "text";
+      nInp.className = "next-edit-inp";
+      nInp.value = m.nextTime || "";
+      nInp.placeholder = "請輸入下次會議時間...";
+      const nPrint = document.createElement("span");
+      nPrint.className = "print-only-text";
+      nPrint.textContent = m.nextTime || "（待排定）";
+      nInp.addEventListener("input", () => {
+        m.nextTime = nInp.value;
+        nPrint.textContent = nInp.value || "（待排定）";
+        saveStore();
+        paintHero();
+        if (onNextTimeChange) onNextTimeChange(nInp.value);
+      });
+      left.append(nLbl, nInp, nPrint);
 
       const right = document.createElement("div");
       right.style.display = "flex";
@@ -1327,7 +1351,7 @@
       right.append(sLbl, sBlank);
 
       box.append(left, right);
-      return { box, nextSpan };
+      return { box, setVal: v => { nInp.value = v; nPrint.textContent = v || "（待排定）"; } };
     }
 
     function renderStage() {
@@ -1341,13 +1365,19 @@
       const stage = document.getElementById("stage");
       stage.innerHTML = "";
 
-      const sigA = buildSignatureBox(m);
-      const sigB = buildSignatureBox(m);
+      let topNextField = null;
+      let sigBot = null;
 
-      function syncSigs() {
+      function syncNextEverywhere(val) {
+        m.nextTime = val;
         paintHero();
-        sigA.nextSpan.textContent = m.nextTime || "（待排定）";
-        sigB.nextSpan.textContent = m.nextTime || "（待排定）";
+        if (topNextField) {
+          const ta = topNextField.querySelector("textarea");
+          const pr = topNextField.querySelector(".print-only-text");
+          if (ta && ta.value !== val) ta.value = val;
+          if (pr) pr.textContent = val;
+        }
+        if (sigBot) sigBot.setVal(val);
       }
 
       // --- 壹～貳、會議與社區概況 ---
@@ -1361,16 +1391,18 @@
       h2_1.textContent = "壹、會議基本資訊與主席致詞";
       card1.appendChild(h2_1);
 
+      topNextField = makeTextField("下次會議時間", m.nextTime, v => { saveStore(); syncNextEverywhere(v); }, true, "long-field", false);
+
       const g2 = document.createElement("div");
       g2.className = "grid-2";
       g2.append(
         makeTextField("左側選單名稱", m.menuLabel, v => { m.menuLabel = v; saveStore(); renderNav(); }, true, "long-field", false),
-        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); syncSigs(); }, true, "long-field", false),
-        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); syncSigs(); }, true, "long-field", false),
-        makeTextField("下次會議時間", m.nextTime, v => { m.nextTime = v; saveStore(); syncSigs(); }, true, "long-field", false),
-        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); syncSigs(); }, true, "long-field", false),
-        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); syncSigs(); }, true, "long-field", false),
-        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); syncSigs(); }, true, "long-field", false)
+        makeTextField("會議紀錄標題", m.title, v => { m.title = v; saveStore(); paintHero(); }, true, "long-field", false),
+        makeTextField("會議時間", m.time, v => { m.time = v; saveStore(); renderNav(); paintHero(); }, true, "long-field", false),
+        topNextField,
+        makeTextField("會議地點", m.place, v => { m.place = v; saveStore(); paintHero(); }, true, "long-field", false),
+        makeTextField("會議主席", m.chair, v => { m.chair = v; saveStore(); paintHero(); }, true, "long-field", false),
+        makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); paintHero(); }, true, "long-field", false)
       );
       card1.appendChild(g2);
 
@@ -1417,7 +1449,7 @@
           mb.name = nameInp.value;
           if (idx === 0) {
             m.chair = `主任委員 ${mb.name}`;
-            syncSigs();
+            paintHero();
           }
           pDiv.textContent = `${mb.role} ${mb.name}（${mb.status}）`;
           saveStore();
@@ -1993,7 +2025,15 @@
       secAttach.appendChild(cardF);
       stage.appendChild(secAttach);
 
-      stage.appendChild(sigB.box);
+      sigBot = buildSignatureBox(m, v => {
+        if (topNextField) {
+          const ta = topNextField.querySelector("textarea");
+          const pr = topNextField.querySelector(".print-only-text");
+          if (ta) ta.value = v;
+          if (pr) pr.textContent = v;
+        }
+      });
+      stage.appendChild(sigBot.box);
 
       applyTab();
     }
