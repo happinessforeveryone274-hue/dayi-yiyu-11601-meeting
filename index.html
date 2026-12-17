@@ -207,7 +207,7 @@
       <div class="tools no-print">
         <div class="color-pick-wrap">
           <span>決議字色</span>
-          <input type="color" id="globalDecisionColor" value="#0047ab" onchange="setGlobalDecisionColor(this.value)" />
+          <input type="color" id="globalDecisionColor" value="#0047ab" oninput="setGlobalDecisionColor(this.value)" />
         </div>
         <button class="btn primary" onclick="copyMinutes()">一鍵複製會議紀錄</button>
         <button class="btn teal-btn" onclick="choosePdfMode()">列印／存成 PDF</button>
@@ -227,7 +227,7 @@
     <div id="stage"></div>
   </main>
   <script>
-    const STORE_KEY = "dayi_yiyu_meeting_suite_v9";
+    const STORE_KEY = "dayi_yiyu_meeting_suite_v10";
     const COLOR_KEY = "dayi_yiyu_decision_color_v1";
     const FONT_STEPS = ["18px", "20px", "22px"];
     let fontIdx = 0;
@@ -334,6 +334,209 @@
         extra: [{ no: "動議一", title: "（會中臨時動議填寫區）", desc: "", res: "" }],
         letters: [{ no: "提案一", title: "（116年1月份住戶意見提案單填寫區）", date: "116年01月", unit: "", desc: "", res: "" }],
         attachments: []
+      },
+      {
+        id: "115-12",
+        menuLabel: "115年12月份例會",
+        title: "大毅人人幸福社區第二屆管理委員會115年12月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年12月份例會會議資料",
+        time: "115年12月07日(星期一) 19:30",
+        nextTime: "116年01月04日(星期一) 19:30",
+        place: "三樓多功能室",
+        chair: "主任委員 李偉師",
+        recorder: "社區經理 鄭茹云",
+        members: [
+          { role: "主任委員", name: "李偉師", status: "出席" },
+          { role: "副主任委員", name: "劉科達", status: "出席" },
+          { role: "監察委員", name: "陳怡頻", status: "出席" },
+          { role: "財務委員", name: "董守恬", status: "出席" },
+          { role: "設備委員", name: "劉浩尉", status: "出席" },
+          { role: "公關委員", name: "葉勃男", status: "出席" },
+          { role: "環保委員", name: "謝佳潔", status: "委託" }
+        ],
+        guest: "伯克錸物業-石心怡 處長、17E住戶、9L所有權人",
+        speech: "感謝各位委員撥冗出席會議。本次會議應出席委員 7 員，實際出席委員 6 員，委託出席 1 員，合計 7 員，已達法定開議人數，會議主席宣布開會。",
+        statPeriod: "統計至115年11月30日",
+        counts: { totalUnits: 274, resUnits: 266, shopUnits: 8, shopRented: 6, aOcc: 73, aVac: 14, aTen: 39, bOcc: 105, bVac: 10, bTen: 25, renoApp: 169, renoDone: 167, renoDoing: 2, renoActiveText: "S3、15L" },
+        facilities: [
+          { n: "健身房", baseTotal: 4566, prev: 386, cur: 366 },
+          { n: "遊藝室", baseTotal: 1052, prev: 48, cur: 23 },
+          { n: "兒童遊戲室", baseTotal: 687, prev: 55, cur: 34 },
+          { n: "繪本閱讀室", baseTotal: 457, prev: 37, cur: 21 },
+          { n: "圖書室(一)", baseTotal: 306, prev: 28, cur: 25 },
+          { n: "圖書室(二)", baseTotal: 319, prev: 31, cur: 22 },
+          { n: "音樂(一)", baseTotal: 354, prev: 19, cur: 13 },
+          { n: "音樂(二)", baseTotal: 72, prev: 5, cur: 5 },
+          { n: "KTV", baseTotal: 116, prev: 7, cur: 3 },
+          { n: "多功能", baseTotal: 57, prev: 5, cur: 4 },
+          { n: "生活廚房", baseTotal: 40, prev: 1, cur: 2 }
+        ],
+        fees: [
+          { q: "115.09~115.11", d: "274戶", p: "274戶", u: "0戶", a: "0" },
+          { q: "115.12~116.02", d: "274戶", p: "103戶", u: "171戶", a: "1,819,507" }
+        ],
+        vendors: [
+          { n: "物業管理-伯克錸", p: "115.09.01～116.08.31", f: "710,850/月", c: "經理1、主秘1、秘書2、早保1、夜保2、清潔4.5", r: "" },
+          { n: "電梯維護-三菱", p: "115.08.01～118.07.31", f: "57,400/月", c: "每月1次", r: "第2年58,200元/月、第3年59,000元/月" },
+          { n: "機電保養-國霖", p: "115.06.01～116.05.31", f: "11,000/月", c: "每月2次", r: "" },
+          { n: "濾沙器保養-翰萍", p: "115.08.01～116.07.31", f: "10,000/年", c: "每3月1次", r: "" },
+          { n: "弱電保養-科霖", p: "115.06.01～116.05.31", f: "9,000/月", c: "每月1次", r: "" },
+          { n: "園藝維護-綠禾園", p: "115.02.01～116.01.31", f: "20,000/月", c: "每月1次", r: "" },
+          { n: "法律顧問-昭誠", p: "115.03.09～116.03.08", f: "30,000/年", c: "-", r: "" },
+          { n: "AED租賃-新光", p: "115.03.09～116.03.08", f: "18,700/年", c: "-", r: "" },
+          { n: "飲水機保養-隽誠", p: "115.08～120.08", f: "10,000/單數年", c: "雙數年13,000/年", r: "第1年換前置與第5道濾心；第2年增RO膜更換" },
+          { n: "病媒防治消毒-五蘊", p: "115.08.01～116.07.31", f: "19,200/年", c: "每3月1次(8、11、2、5月)", r: "" },
+          { n: "自動販賣機-豪芳便", p: "115.11.15～116.11.14", f: "-", c: "-", r: "回饋金每月營業額5%" },
+          { n: "垃圾清運-富林", p: "115.06.01～116.05.31", f: "33,000/月", c: "每天1次(660L三桶)", r: "" },
+          { n: "資源回收-瀧鍠", p: "115.07.01～116.06.30", f: "-", c: "每週3次", r: "回饋金每月600元，免費處理保麗龍" },
+          { n: "舊衣回收-瀧鍠", p: "115.07.01～116.06.30", f: "-", c: "-", r: "回饋金每年28,000元" },
+          { n: "廚餘清運-鈞頓環保", p: "115.01.01～116.12.31", f: "5,250/月", c: "每10日1次(兩桶)或滿了通知", r: "" },
+          { n: "影印機租賃-富源", p: "115.06.06～120.06.05", f: "1,300/月", c: "-", r: "黑白0.3元/張、彩色3元/張扣抵" },
+          { n: "公共意外責任險-南山", p: "115.06.15～116.06.15", f: "8,064/年", c: "-", r: "" }
+        ],
+        accounts: [
+          { b: "永豐銀行-北台中分行(480-8)", t: "活存", a: "$ 42,186", r: "充電樁專用" },
+          { b: "永豐銀行-北台中分行(481-6)", t: "活存", a: "$ 2,464,051", r: "管理基金$5,480,000" },
+          { b: "永豐銀行-北台中分行(481-6)", t: "定存", a: "$ 6,000,000", r: "" },
+          { b: "陽信銀行-北屯分行(005-5)", t: "活存", a: "$ 100,789", r: "公共基金$4,266,139" },
+          { b: "陽信銀行-北屯分行(005-5)", t: "定存", a: "$ 5,000,000", r: "" },
+          { b: "管理中心零用金(B)", t: "零用金", a: "$ 20,000", r: "" }
+        ],
+        tracking: [
+          { item: "115年01月動議六｜高樓層服勤人員配置", detail: "【案由】高樓層社區須配置具合格證照服勤人員。\n【決議】12/07 聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續費用納入物業管理合約辦理。", report: "12/07 經管委會討論決議，聘請住戶二名及社區經理擔任服勤人員，每人每月津貼新臺幣 2,000 元，後續相關費用納入物業管理合約辦理。", status: "處理中" },
+          { item: "115年8月案二｜公設空調清洗保養", detail: "【案由】公設空調清洗保養。\n【決議】六票同意清洗，後續 7 票同意立群承作。", report: "12/07 各公設空調已於 12/04 全數清洗完成。", status: "已完成" },
+          { item: "115年9月案一｜機車道出入口截水溝防滑改善", detail: "【案由】機車道出入口截水溝防滑改善。\n【決議】10/05 四票同意施作。", report: "12/07 原定 11/24 施作，因現場螺絲切割有異常，廠商將物品帶回重新加工，另外安排時間作業。", status: "處理中" }
+        ],
+        topics: [
+          { no: "案一", title: "違規事證認定及處理流程討論", desc: "重新檢視現行規約及管理辦法，針對違規事證認定標準、檢舉受理及審查流程、住戶異議處理方式進行討論。", res: "經管委會討論，管委會須善盡管理職責，依住戶檢舉及相關事證辦理違約處理；有關舉證方式之合法性，管委會將透過法律座談會說明並公告住戶知悉，並宣導全體住戶共同遵守社區規約及各項管理辦法。" },
+          { no: "案二", title: "第三屆區分所有權人會議通知書討論", desc: "擬於第三屆區分所有權人會議開會通知書內置入線上登記 QR Code。", res: "經管委會討論，全數委員投票通過第三屆區分所有權人會議通知書採線上登記，管理中心也須備有紙本提供住戶使用。" },
+          { no: "案三", title: "住戶意見單討論", desc: "詳如附件一。", res: "詳如附件一。" }
+        ],
+        extra: [
+          { no: "動議一", title: "自動販賣機增設常溫櫃討論", desc: "常溫櫃僅有一台易售罄，請討論是否向廠商申請增設一台常溫櫃。", res: "經管委會討論，請管理中心先確認大廳擺放空間及相關配合條件後，再提報後續處理。" }
+        ],
+        letters: [
+          { no: "提案一", title: "KTV公設預約制度", date: "115年11月22日", unit: "13C", desc: "建議開放預約以3小時為單位改成1小時或2小時為單位。", res: "經管委會討論，全數委員投票通過，維持現行預約方式不予變更。" }
+        ],
+        attachments: []
+      },
+      {
+        id: "115-11",
+        menuLabel: "115年11月份例會",
+        title: "大毅人人幸福社區第二屆管理委員會115年11月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第二屆管理委員會 115年11月份例會會議資料",
+        time: "115年11月09日(星期一) 19:30",
+        nextTime: "115年12月07日(星期一) 19:30",
+        place: "二樓書香閱覽室Ⅰ",
+        chair: "主任委員 李偉師",
+        recorder: "社區經理 鄭茹云",
+        members: [
+          { role: "主任委員", name: "李偉師", status: "出席" },
+          { role: "副主任委員", name: "劉科達", status: "委託" },
+          { role: "監察委員", name: "陳怡頻", status: "出席" },
+          { role: "財務委員", name: "董守恬", status: "出席" },
+          { role: "設備委員", name: "劉浩尉", status: "出席" },
+          { role: "公關委員", name: "葉勃男", status: "出席" },
+          { role: "環保委員", name: "謝佳潔", status: "未出席" }
+        ],
+        guest: "伯克錸物業-石心怡 處長",
+        speech: "感謝各位委員撥冗出席會議。本次會議應出席委員 7 員，實際出席委員 5 員，委託出席 1 員，合計 6 員，已達法定開議人數，會議主席宣布開會。",
+        statPeriod: "統計至115年10月31日",
+        counts: { totalUnits: 274, resUnits: 266, shopUnits: 8, shopRented: 7, aOcc: 73, aVac: 14, aTen: 39, bOcc: 103, bVac: 15, bTen: 22, renoApp: 166, renoDone: 163, renoDoing: 3, renoActiveText: "S1、S2、13G" },
+        facilities: [
+          { n: "健身房", baseTotal: 4180, prev: 312, cur: 386 },
+          { n: "遊藝室", baseTotal: 1004, prev: 34, cur: 48 },
+          { n: "兒童遊戲室", baseTotal: 632, prev: 26, cur: 55 },
+          { n: "繪本閱讀室", baseTotal: 420, prev: 22, cur: 37 },
+          { n: "圖書室(一)", baseTotal: 278, prev: 18, cur: 28 },
+          { n: "圖書室(二)", baseTotal: 288, prev: 13, cur: 31 },
+          { n: "音樂(一)", baseTotal: 335, prev: 20, cur: 19 },
+          { n: "音樂(二)", baseTotal: 67, prev: 4, cur: 5 },
+          { n: "KTV", baseTotal: 109, prev: 2, cur: 7 },
+          { n: "多功能", baseTotal: 52, prev: 5, cur: 5 },
+          { n: "生活廚房", baseTotal: 39, prev: 2, cur: 1 }
+        ],
+        fees: [
+          { q: "115.06~115.08", d: "274戶", p: "274戶", u: "0戶", a: "0" },
+          { q: "115.09~115.12", d: "274戶", p: "274戶", u: "0戶", a: "0" }
+        ],
+        vendors: [
+          { n: "物業管理-伯克錸", p: "114.06.01～116.08.31", f: "710,850/月", c: "經理1、主秘1、秘書2、早保1、夜保2、清潔4.5", r: "" },
+          { n: "電梯維護-三菱", p: "115.08.01～118.07.31", f: "57,400/月", c: "每月1次", r: "第2年58,200元/月、第3年59,000元/月" }
+        ],
+        accounts: [
+          { b: "永豐銀行-北台中分行(480-8)", t: "活存", a: "$ 42,644", r: "充電樁專用" },
+          { b: "永豐銀行-北台中分行(481-6)", t: "活存", a: "$ 2,940,824", r: "管理基金$5,480,000" },
+          { b: "永豐銀行-北台中分行(481-6)", t: "定存", a: "$ 6,000,000", r: "" },
+          { b: "陽信銀行-北屯分行(005-5)", t: "活存", a: "$ 93,599", r: "公共基金$4,266,139" },
+          { b: "陽信銀行-北屯分行(005-5)", t: "定存", a: "$ 5,000,000", r: "" },
+          { b: "管理中心零用金(B)", t: "零用金", a: "$ 20,000", r: "" }
+        ],
+        tracking: [
+          { item: "115年1月動議六｜高樓層服勤人員配置", detail: "【案由】配置具合格證照之服勤人員。\n【決議】同意由社區支應聘任及必要費用。", report: "11/02 服勤人員為24小時輪值，11/16於管委會群組最後決議。", status: "處理中" }
+        ],
+        topics: [
+          { no: "案一", title: "機車格保護墊修繕與維護責任討論", desc: "B1F機車格除無障礙車位外均已鋪設保護墊，討論修繕與維護責任歸屬。", res: "保護墊如因正常使用損壞且非人為故意破壞，更換費用由管委會支出並由使用人自行更換。" }
+        ],
+        extra: [{ no: "動議一", title: "AED教育訓練課程安排", desc: "講師平日可配合，平日晚上或假日須負擔加班費。", res: "詢問講師費用，並確認AED設備是否設有連線警報系統。" }],
+        letters: [{ no: "提案一", title: "頂樓燈光", date: "115年10月05日", unit: "10J", desc: "建議頂樓燈光提早於9:30關燈。", res: "1. 社區照明依照明管制管理辦法執行。2. 管理中心已報修。" }],
+        attachments: []
+      },
+      {
+        id: "115-06",
+        menuLabel: "115年06月份例會",
+        title: "大毅人人幸福社區第一屆管理委員會115年06月份第一次會議紀錄",
+        packetTitle: "大毅人人幸福第一屆管理委員會 115年06月份例會會議資料",
+        time: "115年06月08日(星期一) 19:30",
+        nextTime: "115年07月06日(星期一) 19:30",
+        place: "三樓多功能室",
+        chair: "主任委員 李偉師",
+        recorder: "社區經理 鄭茹云",
+        members: [
+          { role: "主任委員", name: "李偉師", status: "出席" },
+          { role: "副主任委員", name: "劉科達", status: "出席" },
+          { role: "監察委員", name: "陳怡頻", status: "出席" },
+          { role: "財務委員", name: "董守恬", status: "出席" },
+          { role: "設備委員", name: "程議頡", status: "出席" },
+          { role: "公關委員", name: "葉勃男", status: "出席" },
+          { role: "環保委員", name: "謝佳潔", status: "未出席" }
+        ],
+        guest: "伯克錸物業-徐寶發 協理、石心怡 處長",
+        speech: "感謝各位委員撥冗出席會議。本次會議應出席委員 7 員，實際出席委員 6 員，委託出席 1 員，計 7 員，已達法定開議人數，會議主席宣佈開會。",
+        statPeriod: "統計至115年05月31日",
+        counts: { totalUnits: 274, resUnits: 266, shopUnits: 8, shopRented: 3, aOcc: 74, aVac: 13, aTen: 39, bOcc: 101, bVac: 15, bTen: 24, renoApp: 158, renoDone: 158, renoDoing: 0, renoActiveText: "" },
+        facilities: [
+          { n: "健身房", baseTotal: 2362, prev: 0, cur: 365 },
+          { n: "遊藝室", baseTotal: 746, prev: 0, cur: 53 },
+          { n: "兒童遊戲室", baseTotal: 362, prev: 0, cur: 54 },
+          { n: "繪本閱讀室", baseTotal: 284, prev: 0, cur: 15 },
+          { n: "圖書室(一)", baseTotal: 175, prev: 0, cur: 22 },
+          { n: "圖書室(二)", baseTotal: 144, prev: 0, cur: 32 },
+          { n: "音樂(一)", baseTotal: 221, prev: 0, cur: 21 },
+          { n: "音樂(二)", baseTotal: 42, prev: 0, cur: 3 },
+          { n: "KTV", baseTotal: 77, prev: 0, cur: 6 },
+          { n: "多功能", baseTotal: 39, prev: 0, cur: 3 },
+          { n: "生活廚房", baseTotal: 26, prev: 0, cur: 5 }
+        ],
+        fees: [
+          { q: "115.03~115.05", d: "274戶", p: "274戶", u: "0戶", a: "0" },
+          { q: "115.06~115.08", d: "274戶", p: "123戶", u: "151戶", a: "1,609,344" }
+        ],
+        vendors: [
+          { n: "保全與物管-伯克錸", p: "114.06.01～115.08.31", f: "763,875/月", c: "經理1、主秘1、秘書1、補班秘書1、早保2、夜保2、清潔4", r: "" }
+        ],
+        accounts: [
+          { b: "115.06~115.08 管理費收取概況", t: "季報", a: "$ 1,609,344", r: "已收 123戶、未收 151戶" }
+        ],
+        tracking: [
+          { item: "六月動議九｜社區網路合約廠商", detail: "【案由】社區網路合約廠商。\n【決議】洽談簽約並確認公設與地下室Wi-Fi。", report: "06/08 已多次跟催廠商，目前備料中。", status: "處理中" }
+        ],
+        topics: [
+          { no: "案一", title: "社區管理服務續約評估及續任說明會規劃案", desc: "伯克錸物業契約將於115年8月31日屆滿，辦理續聘評估。", res: "伯克錸已於本次例會說明續聘方案與管理規劃。" }
+        ],
+        extra: [{ no: "動議一", title: "是否開放住戶收費使用影印機", desc: "討論開放住戶付費影印。", res: "全數委員投票通過開放住戶收費使用影印機。" }],
+        letters: [{ no: "提案一", title: "建議機車格鋪設(局部)防護地墊", date: "115年05月31日", unit: "10J", desc: "建議機車中柱位置局部鋪設防護地墊。", res: "先請廠商報價評估後再議。" }],
+        attachments: []
       }
     ];
 
@@ -347,27 +550,38 @@
         if (!raw) return JSON.parse(JSON.stringify(SEED));
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(SEED));
-      } catch {
-        return JSON.parse(JSON.stringify(SEED));
-      }
+      } catch { return JSON.parse(JSON.stringify(SEED)); }
     }
 
     function saveStore() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(data));
-      } catch {
-        alert("瀏覽器儲存空間已滿，建議刪除部分附件或匯出 .json 備份檔。");
-      }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
+      catch { alert("瀏覽器儲存空間已滿，建議刪除部分附件或匯出 .json 備份檔。"); }
     }
 
     function curM() { return data.find(x => x.id === curId) || data[0]; }
     function isPacketMode() { return document.body.classList.contains("print-packet"); }
 
+    function applyColorWithoutReset(targetEl, printEl, col, isDecision) {
+      if (targetEl) {
+        targetEl.style.color = col;
+        if (isDecision) targetEl.style.fontWeight = "600";
+      }
+      if (printEl) {
+        printEl.style.color = col;
+        if (isDecision) printEl.style.fontWeight = "600";
+      }
+    }
+
     function setGlobalDecisionColor(col) {
       globalDecisionColor = col || "#0047ab";
       localStorage.setItem(COLOR_KEY, globalDecisionColor);
       document.documentElement.style.setProperty("--royal", globalDecisionColor);
-      renderStage();
+      document.querySelectorAll("[data-decision-field='1']").forEach(el => {
+        if (!el.dataset.customColor) {
+          el.style.color = globalDecisionColor;
+          el.style.fontWeight = "600";
+        }
+      });
     }
 
     function cycleFont() {
@@ -396,11 +610,7 @@
       const prx = list.filter(x => x.status === "委託");
       const abs = list.filter(x => x.status === "未出席");
       const fmt = arr => arr.length ? arr.map(x => `${x.role} ${x.name}`).join("、") : "無";
-      return {
-        attText: fmt(att), prxText: fmt(prx), absText: fmt(abs),
-        attCount: att.length, prxCount: prx.length, totalCount: att.length + prx.length,
-        quorumOk: (att.length + prx.length) >= 5
-      };
+      return { attText: fmt(att), prxText: fmt(prx), absText: fmt(abs), attCount: att.length, prxCount: prx.length, totalCount: att.length + prx.length, quorumOk: (att.length + prx.length) >= 5 };
     }
 
     function calcOccupancyRate(c) {
@@ -410,8 +620,7 @@
     }
 
     function parseRocOrAdDate(str) {
-      const s = String(str || "").trim();
-      if (!s) return null;
+      const s = String(str || "").trim(); if (!s) return null;
       const roc = s.match(/(\d{2,3})[./年-](\d{1,2})[./月-](\d{1,2})/);
       if (roc) return new Date(Number(roc[1]) + 1911, Number(roc[2]) - 1, Number(roc[3]));
       const ad = s.match(/(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})/);
@@ -420,12 +629,9 @@
     }
 
     function getVendorExpiryStatus(periodStr) {
-      const parts = String(periodStr || "").split(/～|~|-|至/);
-      if (parts.length < 2) return null;
-      const endDate = parseRocOrAdDate(parts[parts.length - 1]);
-      if (!endDate || isNaN(endDate.getTime())) return null;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const parts = String(periodStr || "").split(/～|~|-|至/); if (parts.length < 2) return null;
+      const endDate = parseRocOrAdDate(parts[parts.length - 1]); if (!endDate || isNaN(endDate.getTime())) return null;
+      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const diffDays = Math.ceil((endDate.getTime() - today.getTime()) / 86400000);
       const formattedEnd = `${endDate.getFullYear() - 1911}/${String(endDate.getMonth() + 1).padStart(2, "0")}/${String(endDate.getDate()).padStart(2, "0")}`;
       if (diffDays < 0) return { level: "exp", text: `已到期（${formattedEnd}）` };
@@ -433,46 +639,25 @@
       return null;
     }
 
-    function parseMoney(str) {
-      const n = parseFloat(String(str ?? "").replace(/[^0-9.-]/g, ""));
-      return isNaN(n) ? 0 : n;
-    }
-
-    function calcTotalAssets(accounts) {
-      const sum = (accounts || []).reduce((acc, row) => acc + parseMoney(row.a), 0);
-      return "$ " + Math.round(sum).toLocaleString("en-US");
-    }
+    function parseMoney(str) { const n = parseFloat(String(str ?? "").replace(/[^0-9.-]/g, "")); return isNaN(n) ? 0 : n; }
+    function calcTotalAssets(accounts) { const sum = (accounts || []).reduce((acc, row) => acc + parseMoney(row.a), 0); return "$ " + Math.round(sum).toLocaleString("en-US"); }
 
     function renderNav() {
-      const el = document.getElementById("mNav");
-      el.innerHTML = "";
+      const el = document.getElementById("mNav"); el.innerHTML = "";
       data.forEach(m => {
-        const btn = document.createElement("button");
-        btn.className = "m-btn" + (m.id === curId ? " active" : "");
+        const btn = document.createElement("button"); btn.className = "m-btn" + (m.id === curId ? " active" : "");
         btn.onclick = () => { curId = m.id; renderNav(); renderStage(); };
         const t = document.createElement("span"); t.className = "m-t"; t.textContent = m.menuLabel;
         const d = document.createElement("span"); d.className = "m-d"; d.textContent = m.time;
-        btn.append(t, d);
-        el.appendChild(btn);
+        btn.append(t, d); el.appendChild(btn);
       });
     }
 
-    function openTab(tab, btn) {
-      curTab = tab;
-      document.querySelectorAll(".ntab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      applyTab();
-    }
-
-    function applyTab() {
-      document.querySelectorAll(".sec").forEach(s => {
-        s.classList.toggle("active", curTab === "all" || s.dataset.tab === curTab);
-      });
-    }
+    function openTab(tab, btn) { curTab = tab; document.querySelectorAll(".ntab").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); applyTab(); }
+    function applyTab() { document.querySelectorAll(".sec").forEach(s => s.classList.toggle("active", curTab === "all" || s.dataset.tab === curTab)); }
 
     function paintHero() {
-      const m = curM();
-      const pkt = isPacketMode();
+      const m = curM(), pkt = isPacketMode();
       document.getElementById("mTitle").textContent = pkt ? (m.packetTitle || m.menuLabel + " 會議資料") : m.title;
       document.getElementById("mSub").textContent = `${m.time} ｜ ${m.place} ｜ 主席：${m.chair} ｜ 記錄：${m.recorder}${m.nextTime ? " ｜ 下次會議：" + m.nextTime : ""}`;
     }
@@ -481,24 +666,15 @@
       container.innerHTML = "";
       String(rawText ?? "").split("\n").forEach(line => {
         const match = line.match(/^(【[^】]+】)(.*)$/);
-        const row = document.createElement("div");
-        row.className = "print-aligned-row";
+        const row = document.createElement("div"); row.className = "print-aligned-row";
         if (match) {
-          const lSpan = document.createElement("span");
-          lSpan.className = "print-aligned-lbl";
-          lSpan.textContent = match[1];
-          const vSpan = document.createElement("span");
-          vSpan.className = "print-aligned-val";
-          if (match[1].includes("決議")) {
-            vSpan.style.color = customColor || globalDecisionColor;
-            vSpan.style.fontWeight = "600";
-          }
+          const lSpan = document.createElement("span"); lSpan.className = "print-aligned-lbl"; lSpan.textContent = match[1];
+          const vSpan = document.createElement("span"); vSpan.className = "print-aligned-val";
+          if (match[1].includes("決議")) { vSpan.style.color = customColor || globalDecisionColor; vSpan.style.fontWeight = "600"; }
           vSpan.textContent = match[2].replace(/^\s+/, "");
           row.append(lSpan, vSpan);
         } else {
-          const vSpan = document.createElement("span");
-          vSpan.className = "print-aligned-val";
-          vSpan.textContent = line;
+          const vSpan = document.createElement("span"); vSpan.className = "print-aligned-val"; vSpan.textContent = line;
           row.appendChild(vSpan);
         }
         container.appendChild(row);
@@ -507,33 +683,40 @@
 
     function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass, opts = {}) {
       const { isDecision = false, blankOnPacket = false, hideInPrint = false, customColor = "", onColorChange = null, alignedSummary = false } = opts;
-      const wrap = document.createElement("div");
-      if (hideInPrint) wrap.className = "no-print";
+      const wrap = document.createElement("div"); if (hideInPrint) wrap.className = "no-print";
       const activeCol = isDecision ? (customColor || globalDecisionColor) : (customColor || "");
+      const ctrl = document.createElement(isTextarea ? "textarea" : "input");
+      if (!isTextarea) ctrl.type = "text";
+      if (extraClass) ctrl.className = extraClass;
+      if (isDecision) ctrl.dataset.decisionField = "1";
+      if (customColor) ctrl.dataset.customColor = customColor;
+      if (activeCol) { ctrl.style.color = activeCol; if (isDecision) ctrl.style.fontWeight = "600"; }
+      ctrl.value = value ?? "";
+      const pDiv = document.createElement("div"); pDiv.className = "print-only-text";
+      const pkt = isPacketMode() && blankOnPacket;
+
       if (labelText) {
         const lRow = document.createElement("div"); lRow.className = "lbl-row";
         const lbl = document.createElement("label"); lbl.textContent = labelText;
         if (activeCol) lbl.style.color = activeCol;
         lRow.appendChild(lbl);
         if (onColorChange) {
-          const cp = document.createElement("input");
-          cp.type = "color"; cp.className = "mini-color no-print"; cp.value = activeCol || "#0047ab";
-          cp.addEventListener("input", () => onColorChange(cp.value));
+          const cp = document.createElement("input"); cp.type = "color"; cp.className = "mini-color no-print"; cp.value = activeCol || "#0047ab";
+          cp.addEventListener("input", () => {
+            ctrl.dataset.customColor = cp.value;
+            lbl.style.color = cp.value;
+            applyColorWithoutReset(ctrl, pDiv, cp.value, isDecision);
+            onColorChange(cp.value);
+          });
           lRow.appendChild(cp);
         }
         wrap.appendChild(lRow);
       }
-      const ctrl = document.createElement(isTextarea ? "textarea" : "input");
-      if (!isTextarea) ctrl.type = "text";
-      if (extraClass) ctrl.className = extraClass;
-      if (activeCol) { ctrl.style.color = activeCol; if (isDecision) ctrl.style.fontWeight = "600"; }
-      ctrl.value = value ?? "";
-      const pDiv = document.createElement("div"); pDiv.className = "print-only-text";
-      const pkt = isPacketMode() && blankOnPacket;
+
       function updatePrint(v) {
         if (pkt) { pDiv.textContent = "（會前資料／待會中決議）"; return; }
-        if (alignedSummary) renderAlignedDetailPrint(pDiv, v, activeCol);
-        else { pDiv.textContent = v ?? ""; if (activeCol) { pDiv.style.color = activeCol; if (isDecision) pDiv.style.fontWeight = "600"; } }
+        if (alignedSummary) renderAlignedDetailPrint(pDiv, v, ctrl.dataset.customColor || activeCol);
+        else { pDiv.textContent = v ?? ""; const cNow = ctrl.dataset.customColor || activeCol; if (cNow) { pDiv.style.color = cNow; if (isDecision) pDiv.style.fontWeight = "600"; } }
       }
       updatePrint(value ?? "");
       ctrl.addEventListener("input", () => { updatePrint(ctrl.value); onChangeFn(ctrl.value); });
@@ -751,8 +934,8 @@
         ["處理中", "已完成"].forEach(st => { const op = document.createElement("option"); op.value = st; op.textContent = st; if (t.status === st) op.selected = true; sel.appendChild(op); });
         sel.addEventListener("change", () => { t.status = sel.value; tag.className = `tag ${t.status === "已完成" ? "done" : "wait"}`; tag.textContent = t.status; saveStore(); });
         right.append(tag, sel); top.append(titleWrap, right);
-        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "", { isDecision: true, customColor: t.detailColor || "", onColorChange: col => { t.detailColor = col; saveStore(); renderStage(); }, alignedSummary: true });
-        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "", { customColor: t.reportColor || "", onColorChange: col => { t.reportColor = col; saveStore(); renderStage(); } });
+        const detField = makeTextField("案由及決議摘要", t.detail, val => { t.detail = val; saveStore(); }, true, "", { isDecision: true, customColor: t.detailColor || "", onColorChange: col => { t.detailColor = col; saveStore(); }, alignedSummary: true });
+        const repField = makeTextField("執行報告", t.report, val => { t.report = val; saveStore(); }, true, "", { customColor: t.reportColor || "", onColorChange: col => { t.reportColor = col; saveStore(); } });
         const delWrap = document.createElement("div"); delWrap.className = "no-print"; delWrap.style.cssText = "text-align:right;margin-top:6px;";
         const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { m.tracking.splice(i, 1); saveStore(); renderStage(); };
         delWrap.appendChild(delBtn); box.append(top, detField, repField, delWrap); cardT.appendChild(box);
@@ -769,11 +952,11 @@
         arr.forEach((item, idx) => {
           const box = document.createElement("div"); box.className = "item-box";
           const g = document.createElement("div"); g.className = "grid-2";
-          g.append(makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, ""), makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", { customColor: item.titleColor || "", onColorChange: col => { item.titleColor = col; saveStore(); renderStage(); } }));
+          g.append(makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, ""), makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", { customColor: item.titleColor || "", onColorChange: col => { item.titleColor = col; saveStore(); } }));
           const delWrap = document.createElement("div"); delWrap.className = "no-print"; delWrap.style.cssText = "text-align:right;margin-top:6px;";
           const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { arr.splice(idx, 1); saveStore(); renderStage(); };
           delWrap.appendChild(delBtn);
-          box.append(g, makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, "", { customColor: item.descColor || "", onColorChange: col => { item.descColor = col; saveStore(); renderStage(); } }), makeTextField(pkt ? "決議（會前審閱留白）" : "決議", item.res, v => { item.res = v; saveStore(); }, true, "", { isDecision: true, blankOnPacket: true, customColor: item.resColor || "", onColorChange: col => { item.resColor = col; saveStore(); renderStage(); } }), delWrap);
+          box.append(g, makeTextField("說明", item.desc, v => { item.desc = v; saveStore(); }, true, "", { customColor: item.descColor || "", onColorChange: col => { item.descColor = col; saveStore(); } }), makeTextField(pkt ? "決議（會前審閱留白）" : "決議", item.res, v => { item.res = v; saveStore(); }, true, "", { isDecision: true, blankOnPacket: true, customColor: item.resColor || "", onColorChange: col => { item.resColor = col; saveStore(); } }), delWrap);
           cCard.appendChild(box);
         });
         return cCard;
@@ -794,7 +977,7 @@
         const delWrap = document.createElement("div"); delWrap.className = "no-print"; delWrap.style.cssText = "text-align:right;margin-top:6px;";
         const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { m.letters.splice(idx, 1); saveStore(); renderStage(); };
         delWrap.appendChild(delBtn);
-        box.append(g3L, makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field", { customColor: lt.titleColor || "", onColorChange: col => { lt.titleColor = col; saveStore(); renderStage(); } }), makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, "", { customColor: lt.descColor || "", onColorChange: col => { lt.descColor = col; saveStore(); renderStage(); } }), makeTextField(pkt ? "決議（會前審閱留白）" : "決議", lt.res, v => { lt.res = v; saveStore(); }, true, "", { isDecision: true, blankOnPacket: true, customColor: lt.resColor || "", onColorChange: col => { lt.resColor = col; saveStore(); renderStage(); } }), delWrap);
+        box.append(g3L, makeTextField("提案主旨", lt.title, v => { lt.title = v; saveStore(); }, true, "long-field", { customColor: lt.titleColor || "", onColorChange: col => { lt.titleColor = col; saveStore(); } }), makeTextField("說明", lt.desc, v => { lt.desc = v; saveStore(); }, true, "", { customColor: lt.descColor || "", onColorChange: col => { lt.descColor = col; saveStore(); } }), makeTextField(pkt ? "決議（會前審閱留白）" : "決議", lt.res, v => { lt.res = v; saveStore(); }, true, "", { isDecision: true, blankOnPacket: true, customColor: lt.resColor || "", onColorChange: col => { lt.resColor = col; saveStore(); } }), delWrap);
         cardL.appendChild(box);
       });
       secAttach.appendChild(cardL);
