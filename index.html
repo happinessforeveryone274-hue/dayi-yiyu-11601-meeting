@@ -767,7 +767,8 @@ textarea {
         const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
         function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
         paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
-        const tdCR = document.createElement("td");
+        const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
+const tdCR = document.createElement("td");
 const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
 tdCR.appendChild(makeTextField("", combinedVal, val => {
   const parts = String(val || "").split("\n【備註】");
@@ -775,6 +776,7 @@ tdCR.appendChild(makeTextField("", combinedVal, val => {
   v.r = parts.slice(1).join("\n【備註】");
   saveStore();
 }, true, "long-field"));
+tr.append(tdN, tdP, tdF, tdCR); vtBody.appendChild(tr);
 tr.append(tdN, tdP, tdF, tdCR); vtBody.appendChild(tr);
       });
       vTbl.appendChild(vTbody); vWrap.appendChild(vTbl); cardV.appendChild(vWrap); secVendor.appendChild(cardV);
