@@ -268,20 +268,7 @@ textarea {
       .print-aligned-row { display: flex !important; }
       .sign-blank { min-width: 210px; height: 28px; }
       body.print-packet .minutes-only { display: none !important; }
-      body.print-minutes .packet-only { display: none !important; }
-    }
-    @media print {
-  .print-header { top: 2mm !important; height: 8mm !important; }
-  .print-footer { bottom: 2mm !important; height: 8mm !important; }
-  main { padding: 4mm 0 4mm 0 !important; }
-  .card h2 { font-size: 14.5pt !important; padding: 6px 12px !important; }
-  .overview-title { font-size: 13pt !important; }
-  .card.sec-info h2 { color: #9e1b32 !important; background: #fdf2f4 !important; border-left-color: #9e1b32 !important; }
-  .card.sec-vendor h2 { color: #1f6f68 !important; background: #f0fdfa !important; border-left-color: #1f6f68 !important; }
-  .card.sec-track h2 { color: #6d3b6e !important; background: #faf5ff !important; border-left-color: #6d3b6e !important; }
-  .card.sec-agenda h2 { color: #9a441e !important; background: #fff7ed !important; border-left-color: #9a441e !important; }
-  .card.sec-attach h2 { color: #1e3a8a !important; background: #eff6ff !important; border-left-color: #1e3a8a !important; }
-  .overview-box, .item-box, .att-card, .sign-box { break-inside: avoid; page-break-inside: avoid; }
+      body.print-minutes .packet-only { display: none !important; }   
 }
   </style>
 </head>
@@ -759,22 +746,25 @@ textarea {
       }
       refreshVendorWarnings(); cardV.appendChild(warnBox);
       const vWrap = document.createElement("div"); vWrap.className = "table-wrap";
-      const vTbl.innerHTML = `<thead><tr><th style="width:18%;">廠商</th><th class="col-period">合約期間</th><th style="width:13%;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
-      const vTbody = document.createElement("tbody");
-      (m.vendors || []).forEach(v => {
-        const tr = document.createElement("tr");
-        const tdN = document.createElement("td"); tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field"));
-        const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
-        function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
-        paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
-        const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
-const tdCR = document.createElement("td");
-const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
-tdCR.appendChild(makeTextField("", combinedVal, val => {
-  const parts = String(val || "").split("\n【備註】");
-  v.c = parts[0] || "";
-  v.r = parts.slice(1).join("\n【備註】");
-  saveStore();
+      const vTbl = document.createElement("table"); vTbl.innerHTML = `<thead><tr><th style="width:18%;">廠商</th><th class="col-period">合約期間</th><th style="width:13%;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
+  const vTbody = document.createElement("tbody");
+  (m.vendors || []).forEach(v => {
+    const tr = document.createElement("tr");
+    const tdN = document.createElement("td"); tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field"));
+    const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
+    function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
+    paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
+    const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
+    const tdCR = document.createElement("td");
+    const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
+    tdCR.appendChild(makeTextField("", combinedVal, val => {
+      const parts = String(val || "").split("\n【備註】");
+      v.c = parts[0] || "";
+      v.r = parts.slice(1).join("\n【備註】");
+      saveStore();
+    }, true, "long-field"));
+    tr.append(tdN, tdP, tdF, tdCR); vTbody.appendChild(tr);
+  });
 }, true, "long-field"));
 tr.append(tdN, tdP, tdF, tdCR); vtBody.appendChild(tr);
 tr.append(tdN, tdP, tdF, tdCR); vtBody.appendChild(tr);
