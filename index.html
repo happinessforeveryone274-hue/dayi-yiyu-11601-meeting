@@ -186,8 +186,13 @@
       width: 100%; padding: 8px 11px; border: 1px solid #d4d4d8; border-radius: 6px;
       font-family: inherit; font-size: 15.5px; line-height: 1.65; background: rgba(255,255,255,0.85); color: var(--ink);
     }
-    textarea.long-field { min-height: 54px; resize: vertical; }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea.long-field { min-height: 54px; }
+textarea {
+  min-height: 60px;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
 
     .table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; }
     table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 15px; background: transparent; }
@@ -913,6 +918,17 @@
 
       sigBot = buildSignatureBox(m, v => { if (topNextField) { const ta = topNextField.querySelector("textarea"); const pr = topNextField.querySelector(".print-only-text"); if (ta) ta.value = v; if (pr) pr.textContent = v; } });
       stage.appendChild(sigBot.box); applyTab();
+      document.querySelectorAll("textarea").forEach(ta => {
+  ta.style.height = "auto";
+  ta.style.height = ta.scrollHeight + "px";
+  if (!ta.dataset.autoResizeBound) {
+    ta.dataset.autoResizeBound = "1";
+    ta.addEventListener("input", () => {
+      ta.style.height = "auto";
+      ta.style.height = ta.scrollHeight + "px";
+    });
+  }
+});
     }
 
     function handleFilesUpload(ev) {
