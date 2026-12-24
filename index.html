@@ -13,7 +13,7 @@
       --brand-red: #9e1b32;
       --brand-red-soft: #fdf2f4;
       --brand-charcoal: #3f3f46;
-      --brand-slate-soft: #f4f4f5;
+      --brand-slate-soft: #eef7f2;
       --ink: #18181b;
       --muted: #71717a;
       --line: #e4e4e7;
@@ -759,7 +759,7 @@ textarea {
       }
       refreshVendorWarnings(); cardV.appendChild(warnBox);
       const vWrap = document.createElement("div"); vWrap.className = "table-wrap";
-      const vTbl = document.createElement("table"); vTbl.innerHTML = `<thead><tr><th style="width:18%;">廠商</th><th class="col-period">合約期間</th><th style="width:13%;">合約金額</th><th>保養週期／人員</th><th class="col-note">備註</th></tr></thead>`;
+      const vTbl.innerHTML = `<thead><tr><th style="width:18%;">廠商</th><th class="col-period">合約期間</th><th style="width:13%;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
       const vTbody = document.createElement("tbody");
       (m.vendors || []).forEach(v => {
         const tr = document.createElement("tr");
@@ -767,10 +767,15 @@ textarea {
         const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
         function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
         paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
-        const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
-        const tdC = document.createElement("td"); tdC.appendChild(makeTextField("", v.c, val => { v.c = val; saveStore(); }, true, "long-field"));
-        const tdR = document.createElement("td"); tdR.className = "col-note"; tdR.appendChild(makeTextField("", v.r, val => { v.r = val; saveStore(); }, true, "long-field"));
-        tr.append(tdN, tdP, tdF, tdC, tdR); vTbody.appendChild(tr);
+        const tdCR = document.createElement("td");
+const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
+tdCR.appendChild(makeTextField("", combinedVal, val => {
+  const parts = String(val || "").split("\n【備註】");
+  v.c = parts[0] || "";
+  v.r = parts.slice(1).join("\n【備註】");
+  saveStore();
+}, true, "long-field"));
+tr.append(tdN, tdP, tdF, tdCR); vtBody.appendChild(tr);
       });
       vTbl.appendChild(vTbody); vWrap.appendChild(vTbl); cardV.appendChild(vWrap); secVendor.appendChild(cardV);
 
