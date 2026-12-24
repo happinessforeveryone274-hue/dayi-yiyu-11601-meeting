@@ -36,33 +36,15 @@
       min-height: 100vh;
       position: relative;
     }
-
     .watermark-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.06;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      display: flex; align-items: center; justify-content: center; opacity: 0.06;
     }
     .watermark-layer img { max-width: 460px; width: 55%; height: auto; filter: grayscale(15%); }
-
-    /* 左側固定高度，工具列移至上方 */
     aside {
-      width: 285px;
-      background: var(--side-bg);
-      color: #f4f4f5;
-      padding: 18px 14px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      z-index: 25;
+      width: 285px; background: var(--side-bg); color: #f4f4f5; padding: 18px 14px;
+      flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;
+      position: sticky; top: 0; height: 100vh; z-index: 25;
     }
     .brand { padding: 2px 6px 12px; border-bottom: 1px solid #3f3f46; }
     .brand-h { font-size: 18.5px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; }
@@ -91,7 +73,6 @@
     .m-del:hover { background: #991b1b; color: #fff; border-color: #fca5a5; }
     .m-t { font-size: 14.5px; display: block; }
     .m-d { font-size: 12px; color: #d4d4d8; display: block; margin-top: 2px; }
-
     main {
       flex: 1; padding: 20px 30px 70px; max-width: 1240px; margin: 0 auto;
       width: 100%; min-width: 0; position: relative; z-index: 1; background: transparent;
@@ -105,7 +86,6 @@
     .hero h1 { margin: 0; font-size: 22px; color: var(--brand-red); word-break: break-word; }
     .hero p { margin: 5px 0 0; font-size: 14.5px; color: var(--muted); word-break: break-word; }
     .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
     button.btn {
       border: 1px solid var(--line); background: #ffffff; color: var(--ink);
       padding: 8px 13px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
@@ -114,27 +94,15 @@
     button.btn.primary { background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
     button.btn.charcoal { background: var(--brand-charcoal); border-color: var(--brand-charcoal); color: #fff; }
     button.btn.danger { color: #991b1b; border-color: #fecaca; background: #fef2f2; }
-
     .color-pick-wrap {
       display: inline-flex; align-items: center; gap: 6px; background: #ffffff;
       border: 1px solid var(--line); padding: 5px 9px; border-radius: 7px; font-size: 13.5px; font-weight: 700;
     }
     .color-pick-wrap input[type="color"] { width: 30px; height: 24px; padding: 0; border: 1px solid #d4d4d8; border-radius: 4px; cursor: pointer; }
-
-    /* 固定在頂端的分頁導覽列 */
     .nav-tabs {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 7px;
+      padding: 10px 12px; margin-bottom: 16px; background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 10px;
       box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
     }
     .ntab {
@@ -142,7 +110,6 @@
       background: #ffffff; color: var(--brand-charcoal); font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .ntab.active { background: var(--brand-charcoal); border-color: var(--brand-charcoal); color: #fff; }
-
     .card { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
     .card h2 {
       margin: 0 0 12px; font-size: 19px; color: var(--brand-red); background: var(--brand-red-soft);
@@ -150,7 +117,6 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
     .card h2.charcoal-h { color: var(--brand-charcoal); background: var(--brand-slate-soft); border: 1px solid #d4d4d8; border-left: 5px solid var(--brand-charcoal); }
-
     .prog-box, .overview-box, .item-box, .member-row, .att-card {
       background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin-bottom: 10px;
     }
@@ -162,91 +128,71 @@
     .member-role { font-weight: 700; color: var(--brand-charcoal); min-width: 86px; white-space: nowrap; font-size: 15px; }
     .member-row input[type="text"] { flex: 1; min-width: 85px; padding: 5px 8px; font-size: 15px; }
     .member-row select { width: 110px; padding: 5px 8px; font-size: 15px; font-weight: 700; }
-
     .stat-banner, .asset-banner, .warn-banner {
       background: #ffffff; border: 1px solid var(--brand-charcoal); border-left: 5px solid var(--brand-charcoal);
       border-radius: 6px; padding: 9px 14px; margin: 10px 0; font-size: 15px; font-weight: 700; color: var(--ink);
     }
     .warn-banner { border-color: #ea580c; border-left-color: #ea580c; color: #9a3412; }
     .asset-banner { border-color: var(--brand-red); border-left-color: var(--brand-red); color: var(--brand-red); font-size: 16.5px; }
-
     .num-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
     .num-row:last-child { border-bottom: none; }
     .num-label { font-weight: 600; color: var(--brand-charcoal); }
     .num-input-wrap { display: flex; align-items: center; gap: 6px; }
     .num-input-wrap input[type="number"] { width: 92px; padding: 5px 8px; border: 1px solid #d4d4d8; border-radius: 6px; font-family: inherit; font-size: 15px; text-align: right; background: #fff; }
     .unit-suffix { font-size: 15px; color: var(--muted); }
-
     .lbl-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 4px; }
     .lbl-row label { margin: 0; display: inline; }
     .mini-color { width: 24px; height: 20px; padding: 0; border: 1px solid #d4d4d8; border-radius: 4px; cursor: pointer; }
     label { display: block; font-size: 14.5px; font-weight: 700; color: var(--brand-charcoal); margin: 8px 0 4px; }
-
     input[type="text"], input[type="number"], textarea, select {
       width: 100%; padding: 8px 11px; border: 1px solid #d4d4d8; border-radius: 6px;
       font-family: inherit; font-size: 15.5px; line-height: 1.65; background: rgba(255,255,255,0.85); color: var(--ink);
     }
     textarea.long-field { min-height: 54px; }
-textarea {
-  min-height: 60px;
-  resize: none;
-  overflow: hidden;
-  field-sizing: content;
-}
-
+    textarea { min-height: 60px; resize: none; overflow: hidden; field-sizing: content; }
     .table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; }
     table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 15px; background: transparent; }
     th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; word-break: break-word; }
     th { background: var(--brand-slate-soft); color: var(--brand-charcoal); font-weight: 700; border-bottom: 2px solid var(--brand-charcoal); }
     th.col-period, td.col-period { white-space: nowrap; width: 245px; min-width: 225px; }
-    th.col-note, td.col-note { width: 180px; max-width: 205px; }
     td input[type="text"], td input[type="number"], td textarea { border: 1px solid #e4e4e7; padding: 5px 7px; font-size: 14.5px; min-height: 36px; }
-
     .item-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
     .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid transparent; }
     .tag.done { background: var(--ok-bg); color: var(--ok-ink); border-color: #a7f3d0; }
     .tag.wait { background: var(--wait-bg); color: var(--wait-ink); border-color: #fde68a; }
     .tag.soon { background: var(--alert-bg); color: var(--alert-ink); margin-top: 4px; border-color: #fed7aa; }
     .tag.exp { background: var(--exp-bg); color: var(--exp-ink); margin-top: 4px; border-color: #fecaca; }
-
     .att-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
     .att-card img { width: 100%; max-height: 220px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; }
     .att-name { font-weight: 700; font-size: 14px; word-break: break-all; margin-bottom: 6px; }
-
     .rule-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .rule-link { display: inline-block; margin-top: 6px; color: var(--brand-red); font-weight: 700; text-decoration: underline; }
-
     .sign-box {
       margin-top: 14px; padding: 14px 18px; border: 1.5px solid var(--brand-red); border-radius: 8px;
       background: transparent; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;
     }
     .next-edit-inp { width: 270px !important; display: inline-block !important; padding: 5px 9px !important; font-size: 15px !important; }
     .sign-blank { display: inline-block; min-width: 240px; height: 34px; border-bottom: 1.5px solid var(--ink); vertical-align: bottom; }
-
-    .print-header, .print-footer { display: none; }
-    .print-only-text { display: none; }
+    .print-header, .print-footer, .print-only-text { display: none; }
     .print-aligned-row { display: flex; align-items: flex-start; gap: 8px; margin: 3px 0; }
     .print-aligned-lbl { font-weight: 700; flex-shrink: 0; white-space: nowrap; }
     .print-aligned-val { flex: 1; white-space: pre-wrap; word-break: break-word; }
-
     .sec { display: none; }
     .sec.active { display: block; }
-    body.print-packet .minutes-only { display: none !important; }
-    body.print-minutes .packet-only { display: none !important; }
-
+    body.print-packet .minutes-only, body.print-minutes .packet-only { display: none !important; }
     @media (max-width: 860px) { body { flex-direction: column; } aside { position: static; height: auto; width: 100%; } .nav-tabs { position: static; } main { padding: 16px 14px 60px; } }
-
     @page { size: A4 portrait; margin: 18mm 10mm 18mm 10mm; }
     @media print {
       * { overflow: visible !important; max-height: none !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       aside, .tools, .nav-tabs, .no-print, .unit-suffix, .mini-color, .rules-only, .member-role { display: none !important; }
       .sec { display: block !important; }
       body { display: block !important; background: #ffffff !important; color: var(--ink) !important; font-size: 12.5pt !important; line-height: 1.48 !important; }
-      .print-header { display: flex !important; justify-content: space-between; align-items: center; position: static !important; height: auto !important; padding: 4px 0 !important; margin: 4px 0 !important; border-bottom: 1.5px solid var(--brand-red); color: var(--brand-red); font-size: 10.5pt; font-weight: 700; }
-      .print-footer { display: flex !important; justify-content: space-between; align-items: center; position: static !important; height: auto !important; padding: 4px 0 !important; margin: 4px 0 !important; border-top: 1px solid #d4d4d8; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; }
+      .print-header, .print-footer { display: flex !important; justify-content: space-between; align-items: center; position: static !important; height: auto !important; padding: 4px 0 !important; margin: 4px 0 !important; font-weight: 700; }
+      .print-header { border-bottom: 1.5px solid var(--brand-red); color: var(--brand-red); font-size: 10.5pt; }
+      .print-footer { border-top: 1px solid #d4d4d8; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; }
       .watermark-layer { position: fixed !important; opacity: 0.22 !important; filter: hue-rotate(85deg) saturate(1.15) brightness(1.05) !important; z-index: 0 !important; }
       .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-     main { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
+      main { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
       .hero { margin-bottom: 7px !important; padding: 8px 12px !important; border-radius: 6px !important; }
       .hero h1 { font-size: 15.5pt !important; }
       .hero p { font-size: 11.5pt !important; margin-top: 2px !important; }
@@ -259,7 +205,8 @@ textarea {
       .table-wrap { overflow: visible !important; margin-top: 3px !important; }
       table { min-width: 0 !important; width: 100% !important; font-size: 11pt !important; }
       th, td { padding: 4px 6px !important; }
-      td:nth-child(3), th:nth-child(3) { white-space: nowrap !important; } .tag.soon, .tag.exp { font-size: 10pt !important; padding: 1px 6px !important; }
+      td:nth-child(3), th:nth-child(3) { white-space: nowrap !important; }
+      .tag.soon, .tag.exp { font-size: 10pt !important; padding: 1px 6px !important; }
       th.col-period, td.col-period { white-space: normal !important; width: auto !important; }
       thead { display: table-header-group; }
       tr { break-inside: avoid; page-break-inside: avoid; }
@@ -268,30 +215,16 @@ textarea {
       div.print-only-text { display: block !important; }
       .print-aligned-row { display: flex !important; }
       .sign-blank { min-width: 210px; height: 28px; }
-      body.print-packet .minutes-only { display: none !important; }
-      body.print-minutes .packet-only { display: none !important; }   
-}
+      body.print-packet .minutes-only, body.print-minutes .packet-only { display: none !important; }
+    }
   </style>
 </head>
 <body class="print-minutes">
-  <div class="watermark-layer" aria-hidden="true">
-    <img src="人人LOGO.png" alt="大毅人人幸福社區LOGO浮水印" />
-  </div>
-
-  <div class="print-header">
-    <span>大毅人人幸福管理委員會</span>
-    <span style="font-size:9.5pt;color:#71717a;font-weight:500;">All For Happiness</span>
-  </div>
-  <div class="print-footer">
-    <span>伯克錸物業</span>
-    <span style="color:#a1a1aa;">大毅人人幸福社區</span>
-  </div>
-
+  <div class="watermark-layer" aria-hidden="true"><img src="人人LOGO.png" alt="大毅人人幸福社區LOGO浮水印" /></div>
+  <div class="print-header"><span>大毅人人幸福管理委員會</span><span style="font-size:9.5pt;color:#71717a;font-weight:500;">All For Happiness</span></div>
+  <div class="print-footer"><span>伯克錸物業</span><span style="color:#a1a1aa;">大毅人人幸福社區</span></div>
   <aside class="no-print">
-    <div class="brand">
-      <div class="brand-h">大毅人人幸福管理委員會</div>
-      <div class="brand-p">伯克錸物業管理（274戶）</div>
-    </div>
+    <div class="brand"><div class="brand-h">大毅人人幸福管理委員會</div><div class="brand-p">伯克錸物業管理（274戶）</div></div>
     <div class="side-tools">
       <button class="s-btn primary-side" onclick="addMonth()">＋ 建立新月份例會</button>
       <button class="s-btn" onclick="exportJson()">匯出備份檔</button>
@@ -302,25 +235,17 @@ textarea {
     <div class="side-sec">切換開會月份／歷史紀錄</div>
     <div class="m-list" id="mNav"></div>
   </aside>
-
   <main>
     <div class="hero">
-      <div class="hero-text">
-        <h1 id="mTitle">載入中...</h1>
-        <p id="mSub"></p>
-      </div>
+      <div class="hero-text"><h1 id="mTitle">載入中...</h1><p id="mSub"></p></div>
       <div class="tools no-print">
-        <div class="color-pick-wrap">
-          <span>決議字色</span>
-          <input type="color" id="globalDecisionColor" value="#0047ab" oninput="setGlobalDecisionColor(this.value)" />
-        </div>
+        <div class="color-pick-wrap"><span>決議字色</span><input type="color" id="globalDecisionColor" value="#0047ab" oninput="setGlobalDecisionColor(this.value)" /></div>
         <button class="btn primary" onclick="copyMinutes()">一鍵複製紀錄</button>
         <button class="btn charcoal" onclick="choosePdfMode()">列印／存成 PDF</button>
         <button class="btn" onclick="printAsMode('packet')">會前資料 PDF</button>
         <button class="btn" onclick="printAsMode('minutes')">會議紀錄 PDF</button>
       </div>
     </div>
-
     <div class="nav-tabs no-print">
       <button class="ntab active" onclick="openTab('all', this)">全部內容</button>
       <button class="ntab" onclick="openTab('info', this)">壹～貳、會議與社區概況</button>
@@ -330,66 +255,44 @@ textarea {
       <button class="ntab" onclick="openTab('attach', this)">附件一、提案單與附件檔案</button>
       <button class="ntab" onclick="openTab('rules', this)">規約與管理辦法</button>
     </div>
-
     <div id="stage"></div>
   </main>
-
   <script>
     const STORE_KEY = "dayi_yiyu_meeting_suite_v11";
     const RULES_KEY = "dayi_yiyu_rules_library_v1";
     const COLOR_KEY = "dayi_yiyu_decision_color_v1";
     const FONT_STEPS = ["18px", "20px", "22px"];
-    let fontIdx = 0;
-    let ruleFilter = "";
-    let globalDecisionColor = localStorage.getItem(COLOR_KEY) || "#0047ab";
-
+    let fontIdx = 0, ruleFilter = "", globalDecisionColor = localStorage.getItem(COLOR_KEY) || "#0047ab";
     const DEFAULT_MEMBERS = [
-      { role: "主任委員", name: "李偉師", status: "出席" },
-      { role: "副主任委員", name: "劉科達", status: "出席" },
-      { role: "監察委員", name: "陳怡頻", status: "出席" },
-      { role: "財務委員", name: "董守恬", status: "出席" },
-      { role: "設備委員", name: "劉浩尉", status: "出席" },
-      { role: "公關委員", name: "葉勃男", status: "出席" },
+      { role: "主任委員", name: "李偉師", status: "出席" }, { role: "副主任委員", name: "劉科達", status: "出席" },
+      { role: "監察委員", name: "陳怡頻", status: "出席" }, { role: "財務委員", name: "董守恬", status: "出席" },
+      { role: "設備委員", name: "劉浩尉", status: "出席" }, { role: "公關委員", name: "葉勃男", status: "出席" },
       { role: "環保委員", name: "謝佳潔", status: "出席" }
     ];
-
-    const SEED = [
-      {
-        id: "116-01",
-        menuLabel: "116年01月份例會（開會中）",
-        title: "大毅人人幸福社區第二屆管理委員會116年01月份會議紀錄",
-        packetTitle: "大毅人人幸福第二屆管理委員會 116年01月份例會會議資料",
-        time: "116年01月04日(星期一) 19:30",
-        nextTime: "116年02月01日(星期一) 19:30",
-        place: "三樓多功能室",
-        chair: "主任委員 李偉師",
-        recorder: "社區經理 鄭茹云",
-        members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
-        guest: "伯克錸物業-石心怡 處長",
-        speech: "感謝各位委員撥冗出席會議。本次會議應出席委員 7 員，實際出席委員 7 員，委託出席 0 員，合計 7 員，已達法定開議人數，會議主席宣布開會。",
-        statPeriod: "統計至115年12月31日",
-        counts: { totalUnits: 274, resUnits: 266, shopUnits: 8, shopRented: 6, aOcc: 73, aVac: 14, aTen: 39, bOcc: 105, bVac: 10, bTen: 25, renoApp: 169, renoDone: 167, renoDoing: 2, renoActiveText: "S3、15L" },
-        facilities: [
-          { n: "健身房", baseTotal: 4932, prev: 366, cur: 0 },
-          { n: "遊藝室", baseTotal: 1075, prev: 23, cur: 0 },
-          { n: "兒童遊戲室", baseTotal: 721, prev: 34, cur: 0 },
-          { n: "繪本閱讀室", baseTotal: 478, prev: 21, cur: 0 },
-          { n: "圖書室(一)", baseTotal: 331, prev: 25, cur: 0 },
-          { n: "圖書室(二)", baseTotal: 341, prev: 22, cur: 0 },
-          { n: "音樂(一)", baseTotal: 367, prev: 13, cur: 0 },
-          { n: "音樂(二)", baseTotal: 77, prev: 5, cur: 0 },
-          { n: "KTV", baseTotal: 119, prev: 3, cur: 0 },
-          { n: "多功能", baseTotal: 61, prev: 4, cur: 0 },
-          { n: "生活廚房", baseTotal: 42, prev: 2, cur: 0 }
-        ],
-        fees: [
-          { q: "115.09~115.11", d: "274戶", p: "274戶", u: "0戶", a: "0" },
-          { q: "115.12~116.02", d: "274戶", p: "待更新", u: "待更新", a: "待更新" }
-        ],
-        vendors: [], accounts: [], tracking: [], topics: [], extra: [], letters: [], attachments: []
-      }
-    ];
-
+    const SEED = [{
+      id: "116-01", menuLabel: "116年01月份例會（開會中）",
+      title: "大毅人人幸福社區第二屆管理委員會116年01月份會議紀錄",
+      packetTitle: "大毅人人幸福第二屆管理委員會 116年01月份例會會議資料",
+      time: "116年01月04日(星期一) 19:30", nextTime: "116年02月01日(星期一) 19:30",
+      place: "三樓多功能室", chair: "主任委員 李偉師", recorder: "社區經理 鄭茹云",
+      members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)), guest: "伯克錸物業-石心怡 處長",
+      speech: "感謝各位委員撥冗出席會議。本次會議應出席委員 7 員，實際出席委員 7 員，委託出席 0 員，合計 7 員，已達法定開議人數，會議主席宣布開會。",
+      statPeriod: "統計至115年12月31日",
+      counts: { totalUnits: 274, resUnits: 266, shopUnits: 8, shopRented: 6, aOcc: 73, aVac: 14, aTen: 39, bOcc: 105, bVac: 10, bTen: 25, renoApp: 169, renoDone: 167, renoDoing: 2, renoActiveText: "S3、15L" },
+      facilities: [
+        { n: "健身房", baseTotal: 4932, prev: 366, cur: 0 }, { n: "遊藝室", baseTotal: 1075, prev: 23, cur: 0 },
+        { n: "兒童遊戲室", baseTotal: 721, prev: 34, cur: 0 }, { n: "繪本閱讀室", baseTotal: 478, prev: 21, cur: 0 },
+        { n: "圖書室(一)", baseTotal: 331, prev: 25, cur: 0 }, { n: "圖書室(二)", baseTotal: 341, prev: 22, cur: 0 },
+        { n: "音樂(一)", baseTotal: 367, prev: 13, cur: 0 }, { n: "音樂(二)", baseTotal: 77, prev: 5, cur: 0 },
+        { n: "KTV", baseTotal: 119, prev: 3, cur: 0 }, { n: "多功能", baseTotal: 61, prev: 4, cur: 0 },
+        { n: "生活廚房", baseTotal: 42, prev: 2, cur: 0 }
+      ],
+      fees: [
+        { q: "115.09~115.11", d: "274戶", p: "274戶", u: "0戶", a: "0" },
+        { q: "115.12~116.02", d: "274戶", p: "待更新", u: "待更新", a: "待更新" }
+      ],
+      vendors: [], accounts: [], tracking: [], topics: [], extra: [], letters: [], attachments: []
+    }];
     const DEFAULT_RULES = [
       { title: "社區規約", url: "", note: "可填入 GitHub 同層 PDF 檔名（例如 規約.pdf）或雲端連結，再填寫重點與查閱備註。" },
       { title: "電動車充電設備管理辦法", url: "", note: "含申請文件、切結書、簡易型二段式計費與管理費觀察規定。" },
@@ -397,118 +300,59 @@ textarea {
       { title: "停車管理辦法（汽機車）", url: "", note: "含車位使用、保護墊、違規停放與申訴複核程序。" },
       { title: "違規檢舉及處理管理辦法", url: "", note: "含舉證標準、初審確認、隱私保密與異議複核機制。" }
     ];
-
-    let data = loadStore();
-    let rulesData = loadRules();
-    let curId = data[0].id;
-    let curTab = "all";
-
-    function loadStore() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(SEED));
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(SEED));
-      } catch { return JSON.parse(JSON.stringify(SEED)); }
-    }
-
-    function loadRules() {
-      try {
-        const raw = localStorage.getItem(RULES_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_RULES));
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_RULES));
-      } catch { return JSON.parse(JSON.stringify(DEFAULT_RULES)); }
-    }
-
-    function saveStore() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
-      catch { alert("瀏覽器儲存空間已滿，建議刪除部分附件或匯出 .json 備份檔。"); }
-    }
-
-    function saveRules() {
-      try { localStorage.setItem(RULES_KEY, JSON.stringify(rulesData)); }
-      catch { alert("規約儲存空間已滿。"); }
-    }
-
+    let data = loadStore(), rulesData = loadRules(), curId = data[0].id, curTab = "all";
+    function loadStore() { try { const r = localStorage.getItem(STORE_KEY); const p = r ? JSON.parse(r) : null; return Array.isArray(p) && p.length ? p : JSON.parse(JSON.stringify(SEED)); } catch { return JSON.parse(JSON.stringify(SEED)); } }
+    function loadRules() { try { const r = localStorage.getItem(RULES_KEY); const p = r ? JSON.parse(r) : null; return Array.isArray(p) ? p : JSON.parse(JSON.stringify(DEFAULT_RULES)); } catch { return JSON.parse(JSON.stringify(DEFAULT_RULES)); } }
+    function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch { alert("瀏覽器儲存空間已滿，建議刪除部分附件或匯出 .json 備份檔。"); } }
+    function saveRules() { try { localStorage.setItem(RULES_KEY, JSON.stringify(rulesData)); } catch { alert("規約儲存空間已滿。"); } }
     function curM() { return data.find(x => x.id === curId) || data[0]; }
     function isPacketMode() { return document.body.classList.contains("print-packet"); }
-
-    function applyColorWithoutReset(targetEl, printEl, col, isDecision) {
-      if (targetEl) { targetEl.style.color = col; if (isDecision) targetEl.style.fontWeight = "600"; }
-      if (printEl) { printEl.style.color = col; if (isDecision) printEl.style.fontWeight = "600"; }
-    }
-
+    function applyColorWithoutReset(t, p, col, isDec) { if (t) { t.style.color = col; if (isDec) t.style.fontWeight = "600"; } if (p) { p.style.color = col; if (isDec) p.style.fontWeight = "600"; } }
     function setGlobalDecisionColor(col) {
-      globalDecisionColor = col || "#0047ab";
-      localStorage.setItem(COLOR_KEY, globalDecisionColor);
+      globalDecisionColor = col || "#0047ab"; localStorage.setItem(COLOR_KEY, globalDecisionColor);
       document.documentElement.style.setProperty("--royal", globalDecisionColor);
-      document.querySelectorAll("[data-decision-field='1']").forEach(el => {
-        if (!el.dataset.customColor) { el.style.color = globalDecisionColor; el.style.fontWeight = "600"; }
-      });
+      document.querySelectorAll("[data-decision-field='1']").forEach(el => { if (!el.dataset.customColor) { el.style.color = globalDecisionColor; el.style.fontWeight = "600"; } });
     }
-
     function cycleFont() { fontIdx = (fontIdx + 1) % FONT_STEPS.length; document.documentElement.style.setProperty("--fs", FONT_STEPS[fontIdx]); }
-
-    function choosePdfMode() {
-      const pick = prompt("請選擇要產出 PDF 的版本：\n輸入 1 ＝ 會前資料\n輸入 2 ＝ 會議紀錄", "1");
-      if (pick === "1") printAsMode("packet");
-      else if (pick === "2") printAsMode("minutes");
-    }
-
+    function choosePdfMode() { const p = prompt("請選擇要產出 PDF 的版本：\n輸入 1 ＝ 會前資料\n輸入 2 ＝ 會議紀錄", "1"); if (p === "1") printAsMode("packet"); else if (p === "2") printAsMode("minutes"); }
     function printAsMode(mode) {
-      document.body.classList.remove("print-minutes", "print-packet");
-      document.body.classList.add(mode === "packet" ? "print-packet" : "print-minutes");
-      renderStage();
-      alert(`即將產出【${mode === "packet" ? "會前資料" : "會議紀錄"}】PDF。列印視窗建議取消勾選「頁首及頁尾」並勾選「背景圖形」。`);
-      window.print();
+      document.body.classList.remove("print-minutes", "print-packet"); document.body.classList.add(mode === "packet" ? "print-packet" : "print-minutes");
+      renderStage(); alert(`即將產出【${mode === "packet" ? "會前資料" : "會議紀錄"}】PDF。列印視窗建議取消勾選「頁首及頁尾」並勾選「背景圖形」。`); window.print();
     }
-
     function getMemberSummary(m) {
-      const list = m.members || [];
-      const att = list.filter(x => x.status === "出席"), prx = list.filter(x => x.status === "委託"), abs = list.filter(x => x.status === "未出席");
+      const list = m.members || [], att = list.filter(x => x.status === "出席"), prx = list.filter(x => x.status === "委託"), abs = list.filter(x => x.status === "未出席");
       const fmt = arr => arr.length ? arr.map(x => `${x.role} ${x.name}`).join("、") : "無";
       return { attText: fmt(att), prxText: fmt(prx), absText: fmt(abs), attCount: att.length, prxCount: prx.length, totalCount: att.length + prx.length, quorumOk: (att.length + prx.length) >= 5 };
     }
-
     function calcOccupancyRate(c) {
       const occ = (Number(c.aOcc) || 0) + (Number(c.aTen) || 0) + (Number(c.bOcc) || 0) + (Number(c.bTen) || 0) + (Number(c.shopRented) || 0);
-      const base = Number(c.totalUnits) || 274;
-      return ((occ / base) * 100).toFixed(2) + "%";
+      return ((occ / (Number(c.totalUnits) || 274)) * 100).toFixed(2) + "%";
     }
-
     function parseRocOrAdDate(str) {
       const s = String(str || "").trim(); if (!s) return null;
-      const roc = s.match(/(\d{2,3})[./年-](\d{1,2})[./月-](\d{1,2})/);
-      if (roc) return new Date(Number(roc[1]) + 1911, Number(roc[2]) - 1, Number(roc[3]));
-      const ad = s.match(/(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})/);
-      if (ad) return new Date(Number(ad[1]), Number(ad[2]) - 1, Number(ad[3]));
+      const roc = s.match(/(\d{2,3})[./年-](\d{1,2})[./月-](\d{1,2})/); if (roc) return new Date(Number(roc[1]) + 1911, Number(roc[2]) - 1, Number(roc[3]));
+      const ad = s.match(/(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})/); if (ad) return new Date(Number(ad[1]), Number(ad[2]) - 1, Number(ad[3]));
       return null;
     }
-
     function getVendorExpiryStatus(periodStr) {
       const parts = String(periodStr || "").split(/～|~|-|至/); if (parts.length < 2) return null;
       const endDate = parseRocOrAdDate(parts[parts.length - 1]); if (!endDate || isNaN(endDate.getTime())) return null;
       const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const diffDays = Math.ceil((endDate.getTime() - today.getTime()) / 86400000);
-      const formattedEnd = `${endDate.getFullYear() - 1911}/${String(endDate.getMonth() + 1).padStart(2, "0")}/${String(endDate.getDate()).padStart(2, "0")}`;
-      if (diffDays < 0) return { level: "exp", text: `已到期（${formattedEnd}）` };
-      if (diffDays <= 60) return { level: "soon", text: `即將到期（${formattedEnd}，剩 ${diffDays} 天）` };
+      const fe = `${endDate.getFullYear() - 1911}/${String(endDate.getMonth() + 1).padStart(2, "0")}/${String(endDate.getDate()).padStart(2, "0")}`;
+      if (diffDays < 0) return { level: "exp", text: `已到期（${fe}）` };
+      if (diffDays <= 60) return { level: "soon", text: `即將到期（${fe}，剩 ${diffDays} 天）` };
       return null;
     }
-
     function parseMoney(str) { const n = parseFloat(String(str ?? "").replace(/[^0-9.-]/g, "")); return isNaN(n) ? 0 : n; }
-    function calcTotalAssets(accounts) { const sum = (accounts || []).reduce((acc, row) => acc + parseMoney(row.a), 0); return "$ " + Math.round(sum).toLocaleString("en-US"); }
-
+    function calcTotalAssets(accounts) { return "$ " + Math.round((accounts || []).reduce((acc, row) => acc + parseMoney(row.a), 0)).toLocaleString("en-US"); }
     function deleteMonth(id) {
       if (data.length <= 1) { alert("至少需保留一個月份紀錄。"); return; }
       const target = data.find(x => x.id === id);
       if (!confirm(`確定要刪除「${target ? target.menuLabel : id}」嗎？刪除前建議先匯出備份檔。`)) return;
-      data = data.filter(x => x.id !== id);
-      if (curId === id) curId = data[0].id;
+      data = data.filter(x => x.id !== id); if (curId === id) curId = data[0].id;
       saveStore(); renderNav(); renderStage();
     }
-
     function renderNav() {
       const el = document.getElementById("mNav"); el.innerHTML = "";
       data.forEach(m => {
@@ -523,41 +367,33 @@ textarea {
         row.append(btn, del); el.appendChild(row);
       });
     }
-
     function openTab(tab, btn) { curTab = tab; document.querySelectorAll(".ntab").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); applyTab(); }
     function applyTab() { document.querySelectorAll(".sec").forEach(s => { s.classList.toggle("active", curTab === "all" || s.dataset.tab === curTab); }); }
-
     function paintHero() {
       const m = curM(), pkt = isPacketMode();
       document.getElementById("mTitle").textContent = pkt ? (m.packetTitle || m.menuLabel + " 會議資料") : m.title;
-      document.getElementById("mSub").textContent = `${m.time} ｜ ${m.place} ｜ 主席：${m.chair} ｜ 記錄：${m.recorder}${m.nextTime ? " ｜ 下次會議：" + m.nextTime : ""}`;
+      const baseLine = `${m.time} ｜ ${m.place} ｜ 主席：${m.chair} ｜ 記錄：${m.recorder}`;
+      const nextLine = m.nextTime ? `<div style="margin-top:3px;white-space:nowrap;">下次會議：${m.nextTime}</div>` : "";
+      document.getElementById("mSub").innerHTML = `${baseLine}${nextLine}`;
     }
-
     function renderAlignedDetailPrint(container, rawText, customColor) {
       container.innerHTML = "";
       String(rawText ?? "").split("\n").forEach(line => {
-        const match = line.match(/^(【[^】]+】)(.*)$/);
-        const row = document.createElement("div"); row.className = "print-aligned-row";
+        const match = line.match(/^(【[^】]+】)(.*)$/), row = document.createElement("div"); row.className = "print-aligned-row";
         if (match) {
-          const lSpan = document.createElement("span"); lSpan.className = "print-aligned-lbl"; lSpan.textContent = match[1];
-          const vSpan = document.createElement("span"); vSpan.className = "print-aligned-val";
-          if (match[1].includes("決議")) { vSpan.style.color = customColor || globalDecisionColor; vSpan.style.fontWeight = "600"; }
-          vSpan.textContent = match[2].replace(/^\s+/, "");
-          row.append(lSpan, vSpan);
-        } else {
-          const vSpan = document.createElement("span"); vSpan.className = "print-aligned-val"; vSpan.textContent = line;
-          row.appendChild(vSpan);
-        }
+          const l = document.createElement("span"); l.className = "print-aligned-lbl"; l.textContent = match[1];
+          const v = document.createElement("span"); v.className = "print-aligned-val";
+          if (match[1].includes("決議")) { v.style.color = customColor || globalDecisionColor; v.style.fontWeight = "600"; }
+          v.textContent = match[2].replace(/^\s+/, ""); row.append(l, v);
+        } else { const v = document.createElement("span"); v.className = "print-aligned-val"; v.textContent = line; row.appendChild(v); }
         container.appendChild(row);
       });
     }
-
     function makeTextField(labelText, value, onChangeFn, isTextarea, extraClass, opts = {}) {
       const { isDecision = false, blankOnPacket = false, hideInPrint = false, customColor = "", onColorChange = null, alignedSummary = false } = opts;
       const wrap = document.createElement("div"); if (hideInPrint) wrap.className = "no-print";
       const activeCol = isDecision ? (customColor || globalDecisionColor) : (customColor || "");
-      const ctrl = document.createElement(isTextarea ? "textarea" : "input");
-      if (!isTextarea) ctrl.type = "text";
+      const ctrl = document.createElement(isTextarea ? "textarea" : "input"); if (!isTextarea) ctrl.type = "text";
       if (extraClass) ctrl.className = extraClass;
       if (isDecision) ctrl.dataset.decisionField = "1";
       if (customColor) ctrl.dataset.customColor = customColor;
@@ -565,12 +401,9 @@ textarea {
       ctrl.value = value ?? "";
       const pDiv = document.createElement("div"); pDiv.className = "print-only-text";
       const pkt = isPacketMode() && blankOnPacket;
-
       if (labelText) {
         const lRow = document.createElement("div"); lRow.className = "lbl-row";
-        const lbl = document.createElement("label"); lbl.textContent = labelText;
-        if (activeCol) lbl.style.color = activeCol;
-        lRow.appendChild(lbl);
+        const lbl = document.createElement("label"); lbl.textContent = labelText; if (activeCol) lbl.style.color = activeCol; lRow.appendChild(lbl);
         if (onColorChange) {
           const cp = document.createElement("input"); cp.type = "color"; cp.className = "mini-color no-print"; cp.value = activeCol || "#0047ab";
           cp.addEventListener("input", () => { ctrl.dataset.customColor = cp.value; lbl.style.color = cp.value; applyColorWithoutReset(ctrl, pDiv, cp.value, isDecision); onColorChange(cp.value); });
@@ -578,7 +411,6 @@ textarea {
         }
         wrap.appendChild(lRow);
       }
-
       function updatePrint(v) {
         if (pkt) { pDiv.textContent = "（會前資料／待會中決議）"; return; }
         if (alignedSummary) renderAlignedDetailPrint(pDiv, v, ctrl.dataset.customColor || activeCol);
@@ -586,10 +418,8 @@ textarea {
       }
       updatePrint(value ?? "");
       ctrl.addEventListener("input", () => { updatePrint(ctrl.value); onChangeFn(ctrl.value); });
-      wrap.append(ctrl, pDiv);
-      return wrap;
+      wrap.append(ctrl, pDiv); return wrap;
     }
-
     function makeNumberRow(labelText, numVal, onChangeFn) {
       const row = document.createElement("div"); row.className = "num-row";
       const lbl = document.createElement("span"); lbl.className = "num-label"; lbl.textContent = labelText;
@@ -598,10 +428,8 @@ textarea {
       const unit = document.createElement("span"); unit.className = "unit-suffix"; unit.textContent = "戶";
       const pDiv = document.createElement("span"); pDiv.className = "print-only-text"; pDiv.textContent = `${numVal ?? 0}戶`;
       inp.addEventListener("input", () => { const n = Number(inp.value) || 0; pDiv.textContent = `${n}戶`; onChangeFn(n); });
-      right.append(inp, unit, pDiv); row.append(lbl, right);
-      return row;
+      right.append(inp, unit, pDiv); row.append(lbl, right); return row;
     }
-
     function buildSignatureBox(m, onNextTimeChange) {
       const box = document.createElement("div"); box.className = "sign-box minutes-only";
       const left = document.createElement("div"); left.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:8px;";
@@ -613,11 +441,9 @@ textarea {
       const right = document.createElement("div"); right.style.cssText = "display:flex;align-items:flex-end;gap:10px;";
       const sLbl = document.createElement("strong"); sLbl.textContent = "主席核示／主任委員簽名：";
       const sBlank = document.createElement("span"); sBlank.className = "sign-blank";
-      right.append(sLbl, sBlank);
-      box.append(left, right);
+      right.append(sLbl, sBlank); box.append(left, right);
       return { box, setVal: v => { nInp.value = v; nPrint.textContent = v || "（待排定）"; } };
     }
-
     function renderStage() {
       paintHero();
       const m = curM();
@@ -626,19 +452,19 @@ textarea {
       const pkt = isPacketMode(), c = m.counts || {}, atts = Array.isArray(m.attachments) ? m.attachments : [];
       const stage = document.getElementById("stage"); stage.innerHTML = "";
       let topNextField = null, sigBot = null;
-
       function syncNextEverywhere(val) {
         m.nextTime = val; paintHero();
         if (topNextField) { const ta = topNextField.querySelector("textarea"); const pr = topNextField.querySelector(".print-only-text"); if (ta && ta.value !== val) ta.value = val; if (pr) pr.textContent = val; }
         if (sigBot) sigBot.setVal(val);
       }
-
       const secInfo = document.createElement("div"); secInfo.className = "sec"; secInfo.dataset.tab = "info";
       const progCard = document.createElement("div"); progCard.className = "card packet-only";
-      const topicLines = (m.topics || []).length ? (m.topics || []).map(t => `<div style="padding-left:1.6em;text-indent:-1.6em;">${t.no}、${t.title}</div>`).join("") : `<div style="padding-left:1.6em;">（尚無討論案）</div>`; progCard.innerHTML = `<h2 class="charcoal-h">會議程序（會前審閱版）</h2><div class="prog-box"><div>壹、主席致詞暨宣布會議開始</div><div>貳、社區概況報告</div><div>參、前期會議議題執行情形</div><div>肆、議題討論</div>${topicLines}<div>伍、臨時動議</div><div>陸、主席宣布散會暨下次會議時間（${m.nextTime || "待定"}）</div></div>`;
-      const card1 = document.createElement("div"); card1.className = "card";
+      const topicLines = (m.topics || []).length
+        ? (m.topics || []).map(t => `<div style="padding-left:1.6em;text-indent:-1.6em;">${t.no}、${t.title}</div>`).join("")
+        : `<div style="padding-left:1.6em;">（尚無討論案）</div>`;
+      progCard.innerHTML = `<h2 class="charcoal-h">會議程序（會前審閱版）</h2><div class="prog-box"><div>壹、主席致詞暨宣布會議開始</div><div>貳、社區概況報告</div><div>參、前期會議議題執行情形</div><div>肆、議題討論</div>${topicLines}<div>伍、臨時動議</div><div>陸、主席宣布散會暨下次會議時間（${m.nextTime || "待定"}）</div></div>`;
       secInfo.appendChild(progCard);
-      card1.innerHTML = `<h2>壹、會議基本資訊與主席致詞</h2>`;
+      const card1 = document.createElement("div"); card1.className = "card"; card1.innerHTML = `<h2>壹、會議基本資訊與主席致詞</h2>`;
       topNextField = makeTextField("下次會議時間", m.nextTime, v => { saveStore(); syncNextEverywhere(v); }, true, "long-field");
       const g2 = document.createElement("div"); g2.className = "grid-2";
       g2.append(
@@ -652,7 +478,6 @@ textarea {
         makeTextField("記錄人員", m.recorder, v => { m.recorder = v; saveStore(); paintHero(); }, true, "long-field")
       );
       card1.appendChild(g2);
-
       const memGrid = document.createElement("div"); memGrid.className = "member-grid";
       const memBanner = document.createElement("div"); memBanner.className = "stat-banner";
       function refreshMemberBanner() {
@@ -676,7 +501,6 @@ textarea {
       card1.appendChild(makeTextField("列席人員", m.guest, v => { m.guest = v; saveStore(); }, true, "long-field"));
       card1.appendChild(makeTextField("壹、主席致詞", m.speech, v => { m.speech = v; saveStore(); }, true, ""));
       secInfo.appendChild(card1);
-
       const card2 = document.createElement("div"); card2.className = "card";
       const h2_2 = document.createElement("h2"); h2_2.className = "charcoal-h"; h2_2.textContent = `貳、社區概況報告（統計基準：${m.statPeriod || ""}）`;
       card2.appendChild(h2_2);
@@ -692,26 +516,23 @@ textarea {
       const boxB = document.createElement("div"); boxB.className = "overview-box"; boxB.innerHTML = `<div class="overview-title">B棟概況</div>`;
       boxB.append(makeNumberRow("入住戶", c.bOcc, n => { c.bOcc = n; saveStore(); refreshOcc(); }), makeNumberRow("空屋戶", c.bVac, n => { c.bVac = n; saveStore(); }), makeNumberRow("承租戶", c.bTen, n => { c.bTen = n; saveStore(); refreshOcc(); }));
       g3.append(boxAll, boxA, boxB); card2.appendChild(g3);
-
       const boxReno = document.createElement("div"); boxReno.className = "overview-box"; boxReno.innerHTML = `<div class="overview-title">裝潢申請戶數</div>`;
       const rGrid = document.createElement("div"); rGrid.className = "grid-3";
       rGrid.append(makeNumberRow("已申請", c.renoApp, n => { c.renoApp = n; saveStore(); }), makeNumberRow("已完成", c.renoDone, n => { c.renoDone = n; saveStore(); }), makeNumberRow("裝潢中", c.renoDoing, n => { c.renoDoing = n; saveStore(); }));
       boxReno.appendChild(rGrid); boxReno.appendChild(makeTextField("裝潢中戶別備註", c.renoActiveText || "", v => { c.renoActiveText = v; saveStore(); }, false, ""));
       card2.appendChild(boxReno);
-
       const facWrap = document.createElement("div"); facWrap.className = "table-wrap";
       const facTbl = document.createElement("table"); facTbl.innerHTML = `<thead><tr><th>公設</th><th>累計</th><th>本月</th><th>上月</th><th>前期基準累計</th></tr></thead>`;
       const facTbody = document.createElement("tbody");
       (m.facilities || []).forEach(f => {
-        const tr = document.createElement("tr");
-        const tdName = document.createElement("td"); tdName.innerHTML = `<strong>${f.n}</strong>`;
-        const tdTot = document.createElement("td"); const sumVal = (Number(f.baseTotal) || 0) + (Number(f.cur) || 0);
+        const tr = document.createElement("tr"), tdName = document.createElement("td"); tdName.innerHTML = `<strong>${f.n}</strong>`;
+        const tdTot = document.createElement("td"), sumVal = (Number(f.baseTotal) || 0) + (Number(f.cur) || 0);
         const totStrong = document.createElement("strong"); totStrong.className = "no-print"; totStrong.textContent = sumVal;
         const totPrint = document.createElement("span"); totPrint.className = "print-only-text"; totPrint.textContent = sumVal;
         tdTot.append(totStrong, totPrint);
         function recalcRow() { const s = (Number(f.baseTotal) || 0) + (Number(f.cur) || 0); totStrong.textContent = s; totPrint.textContent = s; saveStore(); }
         function makeNumCell(getter, setter) {
-          const td = document.createElement("td"); const inp = document.createElement("input"); inp.type = "number"; inp.value = getter() ?? 0;
+          const td = document.createElement("td"), inp = document.createElement("input"); inp.type = "number"; inp.value = getter() ?? 0;
           const p = document.createElement("span"); p.className = "print-only-text"; p.textContent = getter() ?? 0;
           inp.addEventListener("input", () => { setter(Number(inp.value) || 0); p.textContent = getter(); recalcRow(); });
           td.append(inp, p); return td;
@@ -720,7 +541,6 @@ textarea {
         facTbody.appendChild(tr);
       });
       facTbl.appendChild(facTbody); facWrap.appendChild(facTbl); card2.appendChild(facWrap);
-
       const feeWrap = document.createElement("div"); feeWrap.className = "table-wrap";
       const feeTbl = document.createElement("table"); feeTbl.innerHTML = `<thead><tr><th>年度與季別</th><th>應收戶數</th><th>實收戶數</th><th>未收戶數</th><th>未收金額</th></tr></thead>`;
       const feeTbody = document.createElement("tbody");
@@ -731,7 +551,6 @@ textarea {
       });
       feeTbl.appendChild(feeTbody); feeWrap.appendChild(feeTbl); card2.appendChild(feeWrap);
       secInfo.appendChild(card2); stage.appendChild(secInfo);
-
       const secVendor = document.createElement("div"); secVendor.className = "sec"; secVendor.dataset.tab = "vendor";
       const cardV = document.createElement("div"); cardV.className = "card";
       const h2V = document.createElement("h2"); h2V.textContent = "履約廠商維護情形";
@@ -747,27 +566,24 @@ textarea {
       refreshVendorWarnings(); cardV.appendChild(warnBox);
       const vWrap = document.createElement("div"); vWrap.className = "table-wrap";
       const vTbl = document.createElement("table");
-      const vTbl.innerHTML = `<thead><tr><th style="width:19%;">廠商</th><th class="col-period" style="width:21%;">合約期間</th><th style="width:15%;white-space:nowrap;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
-  const vTbody = document.createElement("tbody");
-  (m.vendors || []).forEach(v => {
-    const tr = document.createElement("tr");
-    const tdN = document.createElement("td"); tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field"));
-    const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
-    function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
-    paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
-    const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
-    const tdCR = document.createElement("td");
-    const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
-    tdCR.appendChild(makeTextField("", combinedVal, val => {
-      const parts = String(val || "").split("\n【備註】");
-      v.c = parts[0] || "";
-      v.r = parts.slice(1).join("\n【備註】");
-      saveStore();
-    }, true, "long-field"));
-    tr.append(tdN, tdP, tdF, tdCR); vTbody.appendChild(tr);
-  });
+      vTbl.innerHTML = `<thead><tr><th style="width:19%;">廠商</th><th class="col-period" style="width:21%;">合約期間</th><th style="width:15%;white-space:nowrap;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
+      const vTbody = document.createElement("tbody");
+      (m.vendors || []).forEach(v => {
+        const tr = document.createElement("tr");
+        const tdN = document.createElement("td"); tdN.appendChild(makeTextField("", v.n, val => { v.n = val; saveStore(); refreshVendorWarnings(); }, true, "long-field"));
+        const tdP = document.createElement("td"); tdP.className = "col-period"; const badgeP = document.createElement("span");
+        function paintBadge() { const info = getVendorExpiryStatus(v.p); if (info) { badgeP.className = `tag ${info.level}`; badgeP.textContent = info.text; badgeP.style.display = "inline-block"; } else badgeP.style.display = "none"; }
+        paintBadge(); tdP.appendChild(makeTextField("", v.p, val => { v.p = val; saveStore(); paintBadge(); refreshVendorWarnings(); }, false, "")); tdP.appendChild(badgeP);
+        const tdF = document.createElement("td"); tdF.appendChild(makeTextField("", v.f, val => { v.f = val; saveStore(); }, true, "long-field"));
+        const tdCR = document.createElement("td");
+        const combinedVal = [v.c, v.r].filter(x => String(x || "").trim()).join("\n【備註】");
+        tdCR.appendChild(makeTextField("", combinedVal, val => {
+          const parts = String(val || "").split("\n【備註】");
+          v.c = parts[0] || ""; v.r = parts.slice(1).join("\n【備註】"); saveStore();
+        }, true, "long-field"));
+        tr.append(tdN, tdP, tdF, tdCR); vTbody.appendChild(tr);
+      });
       vTbl.appendChild(vTbody); vWrap.appendChild(vTbl); cardV.appendChild(vWrap); secVendor.appendChild(cardV);
-
       const cardA = document.createElement("div"); cardA.className = "card";
       const h2A = document.createElement("h2"); h2A.className = "charcoal-h"; h2A.textContent = "財務報告";
       const addABtn = document.createElement("button"); addABtn.className = "btn no-print"; addABtn.textContent = "＋ 新增列";
@@ -788,7 +604,6 @@ textarea {
         tr.append(tdB, tdT, tdAmt, tdR); aTbody.appendChild(tr);
       });
       aTbl.appendChild(aTbody); aWrap.appendChild(aTbl); cardA.appendChild(aWrap); secVendor.appendChild(cardA); stage.appendChild(secVendor);
-
       const secTrack = document.createElement("div"); secTrack.className = "sec"; secTrack.dataset.tab = "track";
       const cardT = document.createElement("div"); cardT.className = "card";
       const h2T = document.createElement("h2"); h2T.textContent = "參、前期會議議題執行情形";
@@ -796,12 +611,10 @@ textarea {
       addTBtn.onclick = () => { if (!m.tracking) m.tracking = []; m.tracking.push({ item: "", detail: "", report: "", status: "處理中" }); saveStore(); renderStage(); };
       h2T.appendChild(addTBtn); cardT.appendChild(h2T);
       (m.tracking || []).forEach((t, i) => {
-        const box = document.createElement("div"); box.className = "item-box";
-        const top = document.createElement("div"); top.className = "item-top";
+        const box = document.createElement("div"); box.className = "item-box", top = document.createElement("div"); top.className = "item-top";
         const titleWrap = document.createElement("div"); titleWrap.style.cssText = "flex:1;min-width:240px;";
         titleWrap.appendChild(makeTextField("", t.item, val => { t.item = val; saveStore(); }, true, "long-field"));
-        const right = document.createElement("div");
-        const tag = document.createElement("span"); tag.className = `tag ${t.status === "已完成" ? "done" : "wait"}`; tag.textContent = t.status;
+        const right = document.createElement("div"), tag = document.createElement("span"); tag.className = `tag ${t.status === "已完成" ? "done" : "wait"}`; tag.textContent = t.status;
         const sel = document.createElement("select"); sel.style.width = "auto";
         ["處理中", "已完成"].forEach(st => { const op = document.createElement("option"); op.value = st; op.textContent = st; if (t.status === st) op.selected = true; sel.appendChild(op); });
         sel.addEventListener("change", () => { t.status = sel.value; tag.className = `tag ${t.status === "已完成" ? "done" : "wait"}`; tag.textContent = t.status; saveStore(); });
@@ -813,7 +626,6 @@ textarea {
         delWrap.appendChild(delBtn); box.append(top, detField, repField, delWrap); cardT.appendChild(box);
       });
       secTrack.appendChild(cardT); stage.appendChild(secTrack);
-
       const secAgenda = document.createElement("div"); secAgenda.className = "sec"; secAgenda.dataset.tab = "agenda";
       function buildItemCard(headingText, addLabel, arr, prefix, hClass) {
         const cCard = document.createElement("div"); cCard.className = "card";
@@ -822,8 +634,7 @@ textarea {
         btn.onclick = () => { arr.push({ no: `${prefix}${arr.length + 1}`, title: "", desc: "", res: "" }); saveStore(); renderStage(); };
         h2.appendChild(btn); cCard.appendChild(h2);
         (arr || []).forEach((item, idx) => {
-          const box = document.createElement("div"); box.className = "item-box";
-          const g = document.createElement("div"); g.className = "grid-2";
+          const box = document.createElement("div"); box.className = "item-box", g = document.createElement("div"); g.className = "grid-2";
           g.append(makeTextField(prefix === "案" ? "案號" : "動議編號", item.no, v => { item.no = v; saveStore(); }, false, ""), makeTextField(prefix === "案" ? "案由" : "動議案由", item.title, v => { item.title = v; saveStore(); }, true, "long-field", { customColor: item.titleColor || "", onColorChange: col => { item.titleColor = col; saveStore(); } }));
           const delWrap = document.createElement("div"); delWrap.className = "no-print"; delWrap.style.cssText = "text-align:right;margin-top:6px;";
           const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { arr.splice(idx, 1); saveStore(); renderStage(); };
@@ -833,11 +644,9 @@ textarea {
         });
         return cCard;
       }
-      if (!m.topics) m.topics = [];
-      if (!m.extra) m.extra = [];
+      if (!m.topics) m.topics = []; if (!m.extra) m.extra = [];
       secAgenda.append(buildItemCard("肆、議題討論", "＋ 新增討論案", m.topics, "案", ""), buildItemCard("伍、臨時動議", "＋ 新增動議", m.extra, "動議", "charcoal-h"));
       stage.appendChild(secAgenda);
-
       const secAttach = document.createElement("div"); secAttach.className = "sec"; secAttach.dataset.tab = "attach";
       const cardL = document.createElement("div"); cardL.className = "card";
       const h2L = document.createElement("h2"); h2L.textContent = "附件一、住戶意見提案單";
@@ -845,8 +654,7 @@ textarea {
       addLBtn.onclick = () => { if (!m.letters) m.letters = []; m.letters.push({ no: `提案${m.letters.length + 1}`, title: "", date: "", unit: "", desc: "", res: "" }); saveStore(); renderStage(); };
       h2L.appendChild(addLBtn); cardL.appendChild(h2L);
       (m.letters || []).forEach((lt, idx) => {
-        const box = document.createElement("div"); box.className = "item-box";
-        const g3L = document.createElement("div"); g3L.className = "grid-3";
+        const box = document.createElement("div"); box.className = "item-box", g3L = document.createElement("div"); g3L.className = "grid-3";
         g3L.append(makeTextField("提案編號", lt.no, v => { lt.no = v; saveStore(); }, false, ""), makeTextField("日期", lt.date, v => { lt.date = v; saveStore(); }, false, ""), makeTextField("住戶戶別", lt.unit, v => { lt.unit = v; saveStore(); }, false, ""));
         const delWrap = document.createElement("div"); delWrap.className = "no-print"; delWrap.style.cssText = "text-align:right;margin-top:6px;";
         const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { m.letters.splice(idx, 1); saveStore(); renderStage(); };
@@ -855,7 +663,6 @@ textarea {
         cardL.appendChild(box);
       });
       secAttach.appendChild(cardL);
-
       const cardF = document.createElement("div"); cardF.className = "card";
       const h2F = document.createElement("h2"); h2F.className = "charcoal-h"; h2F.textContent = "附件照片與檔案區";
       const upBtn = document.createElement("button"); upBtn.className = "btn primary no-print"; upBtn.textContent = "＋ 上傳照片或檔案"; upBtn.onclick = () => document.getElementById("attInput").click();
@@ -878,67 +685,42 @@ textarea {
         });
       }
       cardF.appendChild(attGrid); secAttach.appendChild(cardF); stage.appendChild(secAttach);
-
-      // 規約與管理辦法專區（列印會議紀錄／會前資料時自動隱藏）
       const secRules = document.createElement("div"); secRules.className = "sec rules-only"; secRules.dataset.tab = "rules";
       const cardR = document.createElement("div"); cardR.className = "card";
       const h2R = document.createElement("h2"); h2R.textContent = "規約與管理辦法（開會速查，不列入列印紀錄）";
       const addRBtn = document.createElement("button"); addRBtn.className = "btn primary no-print"; addRBtn.textContent = "＋ 新增規約／辦法";
       addRBtn.onclick = () => { rulesData.push({ title: "", url: "", note: "" }); saveRules(); renderStage(); };
       h2R.appendChild(addRBtn); cardR.appendChild(h2R);
-
       const rToolbar = document.createElement("div"); rToolbar.className = "rule-toolbar";
       const searchInp = document.createElement("input"); searchInp.type = "text"; searchInp.placeholder = "搜尋規約名稱、條文或備註...";
       searchInp.value = ruleFilter; searchInp.style.maxWidth = "360px";
       searchInp.addEventListener("input", () => { ruleFilter = searchInp.value.trim(); renderRulesList(); });
       rToolbar.appendChild(searchInp); cardR.appendChild(rToolbar);
-
       const rulesListEl = document.createElement("div");
       function renderRulesList() {
-        rulesListEl.innerHTML = "";
-        const kw = ruleFilter.toLowerCase();
+        rulesListEl.innerHTML = ""; const kw = ruleFilter.toLowerCase();
         rulesData.forEach((rl, idx) => {
-          const hay = `${rl.title || ""} ${rl.note || ""} ${rl.url || ""}`.toLowerCase();
-          if (kw && !hay.includes(kw)) return;
-          const box = document.createElement("div"); box.className = "item-box";
-          const gR = document.createElement("div"); gR.className = "grid-2";
+          const hay = `${rl.title || ""} ${rl.note || ""} ${rl.url || ""}`.toLowerCase(); if (kw && !hay.includes(kw)) return;
+          const box = document.createElement("div"); box.className = "item-box", gR = document.createElement("div"); gR.className = "grid-2";
           gR.append(
             makeTextField("規約／管理辦法名稱", rl.title, v => { rl.title = v; saveRules(); }, false, ""),
             makeTextField("檔案連結（GitHub 同層檔名或雲端網址）", rl.url, v => { rl.url = v; saveRules(); linkA.href = v || "#"; linkA.style.display = v ? "inline-block" : "none"; }, false, "")
           );
-          const linkA = document.createElement("a");
-          linkA.className = "rule-link";
-          linkA.href = rl.url || "#";
-          linkA.target = "_blank";
-          linkA.rel = "noopener";
-          linkA.textContent = "開啟規約／辦法檔案";
-          linkA.style.display = rl.url ? "inline-block" : "none";
-
+          const linkA = document.createElement("a"); linkA.className = "rule-link"; linkA.href = rl.url || "#"; linkA.target = "_blank"; linkA.rel = "noopener"; linkA.textContent = "開啟規約／辦法檔案"; linkA.style.display = rl.url ? "inline-block" : "none";
           const noteField = makeTextField("重點摘要／條文查閱備註", rl.note, v => { rl.note = v; saveRules(); }, true, "");
           const delWrap = document.createElement("div"); delWrap.style.cssText = "text-align:right;margin-top:6px;";
-          const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除";
-          delBtn.onclick = () => { rulesData.splice(idx, 1); saveRules(); renderRulesList(); };
-          delWrap.appendChild(delBtn);
-          box.append(gR, linkA, noteField, delWrap); rulesListEl.appendChild(box);
+          const delBtn = document.createElement("button"); delBtn.className = "btn danger"; delBtn.textContent = "刪除"; delBtn.onclick = () => { rulesData.splice(idx, 1); saveRules(); renderRulesList(); };
+          delWrap.appendChild(delBtn); box.append(gR, linkA, noteField, delWrap); rulesListEl.appendChild(box);
         });
       }
       renderRulesList(); cardR.appendChild(rulesListEl); secRules.appendChild(cardR); stage.appendChild(secRules);
-
       sigBot = buildSignatureBox(m, v => { if (topNextField) { const ta = topNextField.querySelector("textarea"); const pr = topNextField.querySelector(".print-only-text"); if (ta) ta.value = v; if (pr) pr.textContent = v; } });
       stage.appendChild(sigBot.box); applyTab();
       document.querySelectorAll("textarea").forEach(ta => {
-  ta.style.height = "auto";
-  ta.style.height = ta.scrollHeight + "px";
-  if (!ta.dataset.autoResizeBound) {
-    ta.dataset.autoResizeBound = "1";
-    ta.addEventListener("input", () => {
-      ta.style.height = "auto";
-      ta.style.height = ta.scrollHeight + "px";
-    });
-  }
-});
+        ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px";
+        if (!ta.dataset.autoResizeBound) { ta.dataset.autoResizeBound = "1"; ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }); }
+      });
     }
-
     function handleFilesUpload(ev) {
       const files = Array.from(ev.target.files || []); if (!files.length) return;
       const m = curM(); if (!Array.isArray(m.attachments)) m.attachments = [];
@@ -950,10 +732,8 @@ textarea {
       });
       ev.target.value = "";
     }
-
     function addMonth() {
-      const top = data[0];
-      const code = prompt("請輸入新期別代碼（例如 116-02）：", "116-02"); if (!code) return;
+      const top = data[0], code = prompt("請輸入新期別代碼（例如 116-02）：", "116-02"); if (!code) return;
       const label = prompt("請輸入左側選單名稱（例如 116年02月份例會）：", "116年02月份例會"); if (!label) return;
       const next = JSON.parse(JSON.stringify(top));
       next.id = code.trim(); next.menuLabel = label.trim();
@@ -965,24 +745,15 @@ textarea {
       next.tracking = []; next.topics = []; next.extra = []; next.letters = []; next.attachments = [];
       data.unshift(next); saveStore(); curId = next.id; renderNav(); renderStage();
     }
-
     function exportJson() {
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "大毅人人幸福_歷次例會紀錄備份.json"; a.click();
     }
-
     function importJson(ev) {
-      const f = ev.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const p = JSON.parse(r.result);
-          if (Array.isArray(p) && p.length) { data = p; saveStore(); curId = data[0].id; renderNav(); renderStage(); alert("還原成功！"); }
-        } catch { alert("檔案格式不符。"); }
-      };
+      const f = ev.target.files[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p) && p.length) { data = p; saveStore(); curId = data[0].id; renderNav(); renderStage(); alert("還原成功！"); } } catch { alert("檔案格式不符。"); } };
       r.readAsText(f);
     }
-
     function copyMinutes() {
       const m = curM(), ms = getMemberSummary(m), c = m.counts || {};
       const out = [
@@ -996,20 +767,15 @@ textarea {
         `財務總資產：${calcTotalAssets(m.accounts)}`, "", "參、前期會議議題執行情形："
       ];
       (m.tracking || []).forEach(t => { out.push(`【${t.item}】（進度：${t.status}）`, `${t.detail}`, `【執行報告】${t.report}`); });
-      out.push("", "肆、議題討論：");
-      (m.topics || []).forEach(tp => { out.push(`${tp.no}、${tp.title}`, `  說明：${tp.desc}`, `  決議：${tp.res}`); });
-      out.push("", "伍、臨時動議：");
-      (m.extra || []).forEach(ex => { if (ex.title) out.push(`${ex.no}、${ex.title}`, `  說明：${ex.desc}`, `  決議：${ex.res}`); });
-      out.push("", "附件一、住戶意見提案單：");
-      (m.letters || []).forEach(lt => { if (lt.title) out.push(`${lt.no}：${lt.title}（${lt.date}｜${lt.unit}）`, `  說明：${lt.desc}`, `  決議：${lt.res}`); });
+      out.push("", "肆、議題討論："); (m.topics || []).forEach(tp => { out.push(`${tp.no}、${tp.title}`, `  說明：${tp.desc}`, `  決議：${tp.res}`); });
+      out.push("", "伍、臨時動議："); (m.extra || []).forEach(ex => { if (ex.title) out.push(`${ex.no}、${ex.title}`, `  說明：${ex.desc}`, `  決議：${ex.res}`); });
+      out.push("", "附件一、住戶意見提案單："); (m.letters || []).forEach(lt => { if (lt.title) out.push(`${lt.no}：${lt.title}（${lt.date}｜${lt.unit}）`, `  說明：${lt.desc}`, `  決議：${lt.res}`); });
       out.push("", `下次會議時間：${m.nextTime || "（待排定）"}`, "主席核示／主任委員簽名：");
       navigator.clipboard.writeText(out.join("\n")).then(() => alert("已複製完整會議紀錄！"));
     }
-
     document.documentElement.style.setProperty("--royal", globalDecisionColor);
     document.getElementById("globalDecisionColor").value = globalDecisionColor;
-    renderNav();
-    renderStage();
+    renderNav(); renderStage();
   </script>
 </body>
 </html>
