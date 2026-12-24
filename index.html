@@ -259,6 +259,7 @@ textarea {
       .table-wrap { overflow: visible !important; margin-top: 3px !important; }
       table { min-width: 0 !important; width: 100% !important; font-size: 11pt !important; }
       th, td { padding: 4px 6px !important; }
+      td:nth-child(3), th:nth-child(3) { white-space: nowrap !important; } .tag.soon, .tag.exp { font-size: 10pt !important; padding: 1px 6px !important; }
       th.col-period, td.col-period { white-space: normal !important; width: auto !important; }
       thead { display: table-header-group; }
       tr { break-inside: avoid; page-break-inside: avoid; }
@@ -636,7 +637,7 @@ textarea {
       const progCard = document.createElement("div"); progCard.className = "card packet-only";
       progCard.innerHTML = `<h2 class="charcoal-h">會議程序（會前審閱版）</h2><div class="prog-box"><div>壹、主席致詞暨宣布會議開始</div><div>貳、社區概況報告</div><div>參、前期會議議題執行情形</div><div>肆、議題討論：${(m.topics || []).map(t => `${t.no}、${t.title}`).join("；")}</div><div>伍、臨時動議</div><div>陸、主席宣布散會暨下次會議時間（${m.nextTime || "待定"}）</div></div>`;
       secInfo.appendChild(progCard);
-
+      const topicLines = (m.topics || []).length ? (m.topics || []).map(t => `<div style="padding-left:1.6em;text-indent:-1.6em;">${t.no}、${t.title}</div>`).join("") : `<div style="padding-left:1.6em;">（尚無討論案）</div>`; progCard.innerHTML = `<h2 class="charcoal-h">會議程序（會前審閱版）</h2><div class="prog-box"><div>壹、主席致詞暨宣布會議開始</div><div>貳、社區概況報告</div><div>參、前期會議議題執行情形</div><div>肆、議題討論</div>${topicLines}<div>伍、臨時動議</div><div>陸、主席宣布散會暨下次會議時間（${m.nextTime || "待定"}）</div></div>`;
       const card1 = document.createElement("div"); card1.className = "card";
       card1.innerHTML = `<h2>壹、會議基本資訊與主席致詞</h2>`;
       topNextField = makeTextField("下次會議時間", m.nextTime, v => { saveStore(); syncNextEverywhere(v); }, true, "long-field");
@@ -746,7 +747,7 @@ textarea {
       }
       refreshVendorWarnings(); cardV.appendChild(warnBox);
       const vWrap = document.createElement("div"); vWrap.className = "table-wrap";
-      const vTbl = document.createElement("table"); vTbl.innerHTML = `<thead><tr><th style="width:18%;">廠商</th><th class="col-period">合約期間</th><th style="width:13%;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
+      const vTbl.innerHTML = `<thead><tr><th style="width:19%;">廠商</th><th class="col-period" style="width:21%;">合約期間</th><th style="width:15%;white-space:nowrap;">合約金額</th><th>保養週期／人員與備註</th></tr></thead>`;
   const vTbody = document.createElement("tbody");
   (m.vendors || []).forEach(v => {
     const tr = document.createElement("tr");
