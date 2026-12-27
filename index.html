@@ -236,17 +236,16 @@
 
     @media (max-width: 860px) { body { flex-direction: column; } aside { position: static; height: auto; width: 100%; } .nav-tabs { position: static; } main { padding: 16px 14px 60px; } }
 
-    @page { size: A4 portrait; margin: 16mm 10mm 16mm 10mm; }
+    @page { size: A4 portrait; margin: 14mm 10mm 14mm 10mm; }
     @media print {
       *:not(.print-header):not(.print-footer) { overflow: visible !important; max-height: none !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       aside, .tools, .nav-tabs, .no-print, .unit-suffix, .mini-color, .rules-only, .member-role { display: none !important; }
       .sec { display: block !important; }
       body { display: block !important; background: #ffffff !important; color: var(--ink) !important; font-size: 12.5pt !important; line-height: 1.48 !important; }
-      .print-header { display: flex !important; justify-content: space-between; align-items: center; position: fixed; top: 0; left: 0; right: 0; height: 9mm !important; padding: 0 2mm; border-bottom: 1.5px solid var(--brand-red); background: #ffffff; color: var(--brand-red); font-size: 10.5pt; font-weight: 700; z-index: 30; }
-      .print-footer { display: flex !important; justify-content: space-between; align-items: center; position: fixed; bottom: 0; left: 0; right: 0; height: 9mm !important; padding: 0 2mm; border-top: 1px solid #d4d4d8; background: #ffffff; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; z-index: 30; }
+      .print-header { display: flex !important; justify-content: space-between; align-items: center; position: static !important; padding: 2px 0 4px; margin-bottom: 6px; border-bottom: 1.5px solid var(--brand-red); color: var(--brand-red); font-size: 10.5pt; font-weight: 700; }
+      .print-footer { display: flex !important; justify-content: space-between; align-items: center; position: static !important; padding: 4px 0 2px; margin-top: 8px; border-top: 1px solid #d4d4d8; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; }
       main { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
-      width: 100% !important; max-width: 100% !important; padding: 4mm 0 4mm 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
-      
+            
       .hero { margin-bottom: 7px !important; padding: 8px 12px !important; border-radius: 6px !important; }
       .hero h1 { font-size: 15.5pt !important; }
       .hero p { font-size: 11.5pt !important; margin-top: 2px !important; }
@@ -285,7 +284,7 @@
   </div>
   <div class="print-footer">
   <span>伯克錸物業</span>
-  <span class="page-num"></span>
+  <span style="color:#a1a1aa;">大毅人人幸福社區</span>
 </div>
 
   <aside class="no-print">
@@ -1015,14 +1014,6 @@
     document.getElementById("globalDecisionColor").value = globalDecisionColor;
     renderNav();
     renderStage();
-    window.addEventListener("beforeprint", () => {
-  const pagePx = 960;
-  const totalPages = Math.max(1, Math.ceil(document.body.scrollHeight / pagePx));
-  document.querySelectorAll(".print-footer .page-num").forEach((el, i) => {
-    const p = Math.min(totalPages, i + 1);
-    el.textContent = `第 ${p} 頁`;
-  });
-});
   </script>
 </body>
 </html>
