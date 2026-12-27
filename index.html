@@ -236,16 +236,16 @@
 
     @media (max-width: 860px) { body { flex-direction: column; } aside { position: static; height: auto; width: 100%; } .nav-tabs { position: static; } main { padding: 16px 14px 60px; } }
 
-    @page { size: A4 portrait; margin: 18mm 10mm 18mm 10mm; }
+    @page { size: A4 portrait; margin: 22mm 10mm 22mm 10mm; }
     @media print {
       * { overflow: visible !important; max-height: none !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       aside, .tools, .nav-tabs, .no-print, .unit-suffix, .mini-color, .rules-only, .member-role { display: none !important; }
       .sec { display: block !important; }
       body { display: block !important; background: #ffffff !important; color: var(--ink) !important; font-size: 12.5pt !important; line-height: 1.48 !important; }
-      .print-header { display: flex !important; justify-content: space-between; align-items: center; position: static !important; height: auto !important; padding: 4px 0 !important; margin: 4px 0 !important; border-bottom: 1.5px solid var(--brand-red); color: var(--brand-red); font-size: 10.5pt; font-weight: 700; }
-      .print-footer { display: flex !important; justify-content: space-between; align-items: center; position: static !important; height: auto !important; padding: 4px 0 !important; margin: 4px 0 !important; border-top: 1px solid #d4d4d8; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; }
-      .watermark-layer { position: fixed !important; opacity: 0.22 !important; filter: hue-rotate(85deg) saturate(1.15) brightness(1.05) !important; z-index: 0 !important; }
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+      .print-header { display: flex !important; justify-content: space-between; align-items: center; position: fixed; top: 0; left: 0; right: 0; height: 12mm; padding: 0 2mm; border-bottom: 1.5px solid var(--brand-red); background: #ffffff; color: var(--brand-red); font-size: 10.5pt; font-weight: 700; z-index: 30; }
+.print-footer { display: flex !important; justify-content: space-between; align-items: center; position: fixed; bottom: 0; left: 0; right: 0; height: 12mm; padding: 0 2mm; border-top: 1px solid #d4d4d8; background: #ffffff; color: var(--brand-charcoal); font-size: 9.5pt; font-weight: 600; z-index: 30; }
+.print-footer .page-num::after { content: "第 " counter(page) " / " counter(pages) " 頁"; }
+main { display: block !important; width: 100% !important; max-width: 100% !important; padding: 4mm 0 4mm 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
       main { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; background: transparent !important; font-size: 11pt !important; line-height: 1.4 !important; }
       .hero { margin-bottom: 7px !important; padding: 8px 12px !important; border-radius: 6px !important; }
       .hero h1 { font-size: 15.5pt !important; }
@@ -292,10 +292,10 @@
     <div class="brand">
       <div class="brand-h">大毅人人幸福管理委員會</div>
       <div class="brand-p">伯克錸物業管理（274戶）</div>
-    </div>
-    <div class="side-tools">
-      <button class="s-btn primary-side" onclick="addMonth()">＋ 建立新月份例會</button>
-      <button class="s-btn" onclick="exportJson()">匯出備份檔</button>
+  <div class="print-footer">
+  <span>伯克錸物業</span>
+  <span class="page-num"></span>
+</div>
       <button class="s-btn" onclick="document.getElementById('jsonIn').click()">匯入備份檔</button>
       <button class="s-btn" style="grid-column:1/-1;" onclick="cycleFont()">字體大小切換（A+）</button>
       <input type="file" id="jsonIn" accept=".json" style="display:none;" onchange="importJson(event)" />
