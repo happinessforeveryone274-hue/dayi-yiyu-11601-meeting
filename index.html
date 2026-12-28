@@ -292,9 +292,10 @@
     <div class="brand">
       <div class="brand-h">大毅人人幸福管理委員會</div>
       <div class="brand-p">伯克錸物業管理（274戶）</div>
-  
+
+      <button class="s-btn primary-side" onclick="addMonth()">＋ 建立新月份例會</button>
+      <button class="s-btn" onclick="exportJson()">匯出備份檔</button>
       <button class="s-btn" onclick="document.getElementById('jsonIn').click()">匯入備份檔</button>
-      <button class="s-btn" style="grid-column:1/-1;" onclick="cycleFont()">字體大小切換（A+）</button>
       <input type="file" id="jsonIn" accept=".json" style="display:none;" onchange="importJson(event)" />
     </div>
     <div class="side-sec">切換開會月份／歷史紀錄</div>
